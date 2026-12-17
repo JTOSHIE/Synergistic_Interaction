@@ -22,7 +22,7 @@ import FlowDiagram from '@/components/motion/FlowDiagram';
 export const metadata: Metadata = {
   title: { absolute: 'Synergistic Interaction: AI Enablement and Business Transformation' },
   description:
-    'Specialist category management for retailers and suppliers, and practical AI adoption for established Australian businesses. Range, space, price and negotiation, delivered with AI carrying the analysis and a human always in the loop.',
+    'Practical AI adoption, workforce training, tailored workflows and business improvement for Australian organisations.',
   alternates: { canonical: '/' },
 };
 
@@ -103,7 +103,7 @@ const industries = [
 const outcomes = [
   { title: 'Capability', body: 'Higher-quality output at greater volume than before.' },
   { title: 'Consistency', body: 'Your standard, held across every person and every document.' },
-  { title: 'Speed', body: 'Work that took days delivered in hours.' },
+  { title: 'Speed', body: 'Reduce repetitive work and improve turnaround where suitable.' },
   { title: 'Resilience', body: 'Knowledge captured in the system, not stuck in one person.' },
   { title: 'Cost discipline', body: 'Your experts spend their time where it actually counts.' },
 ];
@@ -278,6 +278,7 @@ export default function HomePage() {
             >
               Explore our capabilities &rarr;
             </Link>
+            <Link href="/training" className="block mt-4 text-si-teal font-medium">Explore workforce AI training &rarr;</Link>
           </div>
         </div>
       </section>
@@ -352,9 +353,7 @@ export default function HomePage() {
               Every output that matters is built by AI and then reviewed and
               approved by the person accountable for it. AI carries the volume, your
               expert keeps the judgement, and only approved work goes out the door.
-              It is also the direction Australia is setting. Human oversight is a
-              core principle of the national AI ethics framework, and it is built
-              into everything we set up.
+              Human oversight helps manage risk and supports accountable use.
             </p>
           </Reveal>
         </div>
