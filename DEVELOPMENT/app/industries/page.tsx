@@ -19,7 +19,7 @@ const sectors = [
   {
     name: 'Retail, wholesale and category management',
     flagship: true,
-    body: 'Where it began. Twenty-five years of category management across some of the largest retail networks in Australia, New Zealand, the USA and the UK is the origin of the discipline we now bring to AI. For retailers and wholesalers that means faster range planning, supplier negotiation preparation, performance and variance analysis, and marketing and brief development, all done in a fraction of the time and to a consistent standard.',
+    body: 'Where it began. Twenty-five years of category management across some of the largest retail networks in Australia, New Zealand, the USA and the UK is the origin of the discipline we now bring to AI. For retailers and wholesalers that means faster range planning, supplier negotiation preparation, performance and variance analysis, and marketing and brief development, with the aim of improving efficiency and consistency.',
     Icon: Store,
   },
   {
@@ -80,10 +80,7 @@ export default function IndustriesPage() {
             The same discipline, shaped to your sector
           </h1>
           <p className="text-lg text-si-white-muted leading-relaxed">
-            We have worked across the economy, from the retail floor to the back
-            office of a professional practice. The capabilities are the same
-            machine everywhere. What changes is your world, and that is what we
-            build around.
+            AI can support many different industries. We tailor the tools, training and workflows to the needs, responsibilities and information-handling requirements of your organisation.
           </p>
         </div>
       </section>
@@ -134,12 +131,7 @@ export default function IndustriesPage() {
               One method, every sector
             </h2>
             <p className="text-si-white-muted leading-relaxed">
-              The four capabilities, knowledge systems, document production, review
-              and investigation, and research and verification, are the same in
-              every industry. Only the domain changes. The discipline behind them
-              was built at retail scale, across hundreds of stores and thousands of
-              products, and it transfers cleanly to a practice, a workshop or a back
-              office. Your sector is the shape. The method is the constant.
+              Our capabilities span workforce training, knowledge systems, document production, research and workflow improvement. We adapt the method to your sector, with appropriate human oversight.
             </p>
           </Reveal>
         </div>
@@ -160,7 +152,7 @@ export default function IndustriesPage() {
               href="/contact"
               className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
             >
-              Book an AI Readiness Assessment
+              Discuss your requirements
             </Link>
           </Reveal>
         </div>
