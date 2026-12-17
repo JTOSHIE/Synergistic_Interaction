@@ -38,8 +38,8 @@ const steps = [
   },
   {
     number: '04',
-    title: 'Build, review, approve',
-    body: 'In daily use, AI produces and your expert reviews and approves. Only approved work goes out. AI accelerates, it does not replace.',
+    title: 'Enable the workforce',
+    body: 'We train your people using practical examples, establish review and approval checkpoints, and help teams develop confidence with their new workflows.',
     Icon: Check,
   },
   {
@@ -69,7 +69,7 @@ const donts = [
 const faqs = [
   {
     q: 'What does it cost?',
-    a: 'It starts with a fixed-price readiness assessment, so you know the cost of the first step up front. Beyond that, engagements are scoped to your business. Off-the-shelf tools are inexpensive, and Australian support such as the government AI Adoption Program and the instant asset write-off may apply to some of the spend. We will point you to what is relevant.',
+    a: 'We scope engagements to your needs, from workshops and readiness assessments to implementation and ongoing support. Costs are agreed before work begins.',
   },
   {
     q: 'Is my data safe?',
@@ -163,7 +163,7 @@ export default function ApproachPage() {
           <Reveal>
             <div className="p-8 sm:p-10 rounded-2xl border border-si-teal/30 bg-si-teal/5">
               <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">
-                The rule that keeps you safe: AI builds, your expert approves
+                Human review and approval remain central
               </h2>
               <p className="text-si-white-muted leading-relaxed">
                 This is the discipline at the centre of everything we do. AI
@@ -171,10 +171,7 @@ export default function ApproachPage() {
                 product. The person accountable reviews it, corrects it, and signs
                 it off, or rejects it. Only approved work goes downstream. Your
                 specialists keep their time for judgement and advice instead of
-                spending it on the volume of production. It is also what makes AI
-                safe in a business where accuracy and accountability matter, and it
-                matches the human oversight principle at the heart of the national
-                AI ethics framework in Australia.
+                spending it on the volume of production. Human oversight helps manage risk, but does not eliminate it. We tailor controls to the work and its consequences.
               </p>
             </div>
           </Reveal>
@@ -310,7 +307,7 @@ export default function ApproachPage() {
               href="/contact"
               className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
             >
-              Book an AI Readiness Assessment
+              Discuss your requirements
             </Link>
           </Reveal>
         </div>
