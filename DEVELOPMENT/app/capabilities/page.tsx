@@ -99,6 +99,7 @@ export default function CapabilitiesPage() {
                     Where it helps
                   </span>
                   <p className="text-si-white-muted text-sm leading-relaxed mt-2">{c.where}</p>
+                  {c.title === 'Staff training and AI adoption' && <Link href="/training" className="inline-block mt-4 text-si-teal font-medium">Explore workforce training &rarr;</Link>}
                 </div>
               </div>
             </Reveal>
