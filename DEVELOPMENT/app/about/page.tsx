@@ -12,7 +12,7 @@ import CountUp from '@/components/motion/CountUp';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Twenty-five years of category management and business change across Australia, New Zealand, the USA and the UK. AI is simply the current chapter.',
+    'Twenty-five years of technology and business transformation across Australia, New Zealand, the USA and the UK. AI is simply the current chapter.',
   alternates: { canonical: '/about' },
 };
 
@@ -61,7 +61,7 @@ export default function AboutPage() {
             About
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-si-white mb-6 leading-tight">
-            Twenty-five years of category management and business change
+            Twenty-five years of technology and business transformation
           </h1>
           <p className="text-lg text-si-white-muted leading-relaxed">
             AI is not a new direction for Synergistic Interaction. It is the
@@ -168,8 +168,7 @@ export default function AboutPage() {
           <Reveal>
             <h2 className="text-3xl font-bold text-si-white mb-5">Let us talk about your business</h2>
             <p className="text-si-white-muted leading-relaxed mb-10">
-              The best first step is a fixed-price readiness assessment. We will
-              look at how you work and where AI can genuinely help.
+              We can discuss training, implementation or a specific operational opportunity and agree the right starting point.
             </p>
             <Link
               href="/contact"
