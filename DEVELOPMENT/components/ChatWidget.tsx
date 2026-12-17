@@ -14,11 +14,11 @@ interface Message {
 }
 
 const GREETING =
-  'Hi, I am the Synergistic Interaction assistant. Ask me how practical AI adoption could work for your business, or what a readiness assessment involves.';
+  'Hi, I am the Synergistic Interaction assistant. Ask me about workforce training, AI adoption, workflows or our specialist category management practice. Please do not share confidential or sensitive information.';
 
 const STARTERS = [
   'What do you actually do?',
-  'How does an AI Readiness Assessment work?',
+  'What workforce training do you offer?',
   'Can you help a business like mine?',
 ];
 
@@ -99,7 +99,7 @@ export default function ChatWidget() {
             role: 'assistant',
             content:
               data.message ??
-              'Sorry, something went wrong. Please try again, or book an assessment via the contact page.',
+              'Sorry, something went wrong. Please try again, or contact us via the contact page.',
           },
         ]);
         return;
@@ -135,7 +135,7 @@ export default function ChatWidget() {
         {
           role: 'assistant',
           content:
-            'Sorry, I could not reach the assistant just now. Please try again shortly, or book a fixed-price AI Readiness Assessment via the contact page.',
+            'Sorry, I could not reach the assistant just now. Please try again shortly, or discuss your requirements via the contact page.',
         },
       ]);
     } finally {
@@ -187,7 +187,7 @@ export default function ChatWidget() {
             <div>
               <p className="text-si-white font-semibold">Ask Synergistic Interaction</p>
               <p className="text-si-white-muted text-xs leading-relaxed mt-0.5">
-                Practical answers about AI adoption for your business.
+                AI-generated answers. Messages are sent to our AI provider. Do not share confidential information.
               </p>
             </div>
             <button
@@ -250,18 +250,19 @@ export default function ChatWidget() {
             <div ref={endRef} />
           </div>
 
-          {/* Book an assessment */}
+          {/* Discuss your requirements */}
           <div className="px-4 pb-2">
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
               className="inline-flex items-center gap-1.5 text-si-teal hover:text-si-teal-light text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal rounded"
             >
-              Book an assessment
+              Discuss your requirements
               <ArrowRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             </Link>
           </div>
 
+          <p className="px-4 pb-2 text-xs text-si-white-muted"><Link href="/privacy" onClick={() => setOpen(false)}>Privacy and information handling</Link></p>
           {/* Input */}
           <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-white/10 p-3">
             <label htmlFor="si-assistant-input" className="sr-only">
