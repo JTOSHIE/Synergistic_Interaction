@@ -7,8 +7,8 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 const navLinks = [
-  { href: '/', label: 'Home' },
   { href: '/capabilities', label: 'Capabilities' },
+  { href: '/training', label: 'AI Training' },
   { href: '/approach', label: 'Approach' },
   { href: '/industries', label: 'Industries' },
   { href: '/category-management', label: 'Category Management' },
@@ -56,7 +56,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden lg:flex items-center gap-0.5">
+        <div className="hidden xl:flex items-center gap-0.5">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -82,12 +82,12 @@ export default function Header() {
             href="/contact"
             className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-si-teal text-si-bg text-sm font-semibold rounded-lg hover:bg-si-teal-light transition-colors"
           >
-            Book an Assessment
+            Discuss your business
           </Link>
 
           {/* Mobile hamburger */}
           <button
-            className="lg:hidden p-2 rounded-lg text-si-white-muted hover:text-si-white hover:bg-white/5 transition-colors"
+            className="xl:hidden p-2 rounded-lg text-si-white-muted hover:text-si-white hover:bg-white/5 transition-colors"
             onClick={() => setMobileOpen((o) => !o)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -107,7 +107,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-si-bg/98 backdrop-blur-md" role="dialog" aria-label="Mobile navigation">
+        <div className="xl:hidden border-t border-white/10 bg-si-bg/98 backdrop-blur-md" role="dialog" aria-label="Mobile navigation">
           <div className="max-w-6xl mx-auto px-4 py-4 space-y-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -129,7 +129,7 @@ export default function Header() {
                 href="/contact"
                 className="flex-1 flex items-center justify-center py-2.5 bg-si-teal text-si-bg text-sm font-semibold rounded-xl"
               >
-                Book an Assessment
+                Discuss your business
               </Link>
             </div>
           </div>
