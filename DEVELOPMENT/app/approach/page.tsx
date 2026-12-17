@@ -243,11 +243,7 @@ export default function ApproachPage() {
               We work inside your data environment where that is required, and we
               configure tools to respect privacy, confidentiality, and where your
               data can live. You own the systems we build, and you are never locked
-              into platforms you do not need. Under the updated Australian Privacy
-              Act, businesses must be transparent about automated decision-making,
-              and the national AI ethics framework sets human oversight, fairness,
-              accountability and transparency as the standard. We build to that
-              standard from the start, rather than bolting it on later.
+              into platforms you do not need. We consider applicable privacy, confidentiality and information-handling requirements when selecting and configuring tools. Human oversight, transparency and accountability inform our approach; specific compliance requirements must be assessed for each organisation.
             </p>
           </Reveal>
         </div>
@@ -300,8 +296,7 @@ export default function ApproachPage() {
           <Reveal>
             <h2 className="text-3xl font-bold text-si-white mb-5">See where AI fits your business</h2>
             <p className="text-si-white-muted leading-relaxed mb-10">
-              The readiness assessment is the place to start. Fixed price, plain
-              English, no lock-in.
+              Start with a workshop, a readiness assessment or a discussion about a specific workflow.
             </p>
             <Link
               href="/contact"
