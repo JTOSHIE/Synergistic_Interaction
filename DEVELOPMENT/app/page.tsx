@@ -20,7 +20,7 @@ import HeroNetwork from '@/components/motion/HeroNetwork';
 import FlowDiagram from '@/components/motion/FlowDiagram';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Synergistic Interaction: Category Management and Practical AI Adoption' },
+  title: { absolute: 'Synergistic Interaction: AI Enablement and Business Transformation' },
   description:
     'Specialist category management for retailers and suppliers, and practical AI adoption for established Australian businesses. Range, space, price and negotiation, delivered with AI carrying the analysis and a human always in the loop.',
   alternates: { canonical: '/' },
@@ -45,6 +45,8 @@ const pains = [
 ];
 
 const capabilities = [
+  { title: 'Staff training and AI adoption', body: 'Hands-on coaching and role-specific workshops to help your people use AI confidently and responsibly.', Icon: Brain },
+  { title: 'Workflow improvement and automation', body: 'Identify repetitive tasks and establish practical, repeatable workflows with appropriate human oversight.', Icon: Wrench },
   {
     title: 'Bespoke AI knowledge systems',
     body: 'Your house style, language and rules captured once, so AI stays consistent across your team and over time.',
@@ -130,30 +132,27 @@ export default function HomePage() {
         <div className="relative max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-si-teal/10 border border-si-teal/20 text-si-teal text-xs font-medium mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-si-teal" />
-            Category management and practical AI adoption
+            AI enablement and business transformation
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-si-white mb-6 leading-tight">
-            Twenty-five years of category management.{' '}
-            <span className="text-si-teal">Now delivered at AI speed.</span>
+            Making AI work{' '}
+            <span className="text-si-teal">for your business.</span>
           </h1>
           <p className="text-lg sm:text-xl text-si-white-muted mb-10 leading-relaxed max-w-2xl mx-auto">
-            Synergistic Interaction is a Melbourne consultancy built on 25 years
-            of retail category management across Australia, New Zealand, the USA
-            and the UK. Range, space, price and negotiation, delivered with AI
-            carrying the analysis and a category veteran making the calls.
+            Develop your people. Improve your processes. Put AI to work. We help Australian businesses adopt AI through practical workforce training, tailored workflows and responsible implementation.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/category-management"
+              href="/capabilities"
               className="inline-flex items-center justify-center px-6 py-3.5 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
             >
-              Explore the category practice
+              Explore our capabilities
             </Link>
             <Link
-              href="/capabilities"
+              href="/contact"
               className="inline-flex items-center justify-center px-6 py-3.5 border border-white/20 text-si-white rounded-xl hover:border-si-teal hover:text-si-teal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal"
             >
-              Practical AI adoption
+              Discuss your business
             </Link>
           </div>
         </div>
@@ -168,8 +167,7 @@ export default function HomePage() {
             </h2>
             <p className="text-si-white-muted leading-relaxed mb-10">
               Everything we do runs on the same build, review, approve
-              discipline. Deep category expertise decides what matters. AI
-              carries the volume.
+              discipline. Your people retain the expertise and judgement. AI supports their work.
             </p>
           </Reveal>
           <div className="grid sm:grid-cols-2 gap-5">
@@ -201,7 +199,7 @@ export default function HomePage() {
                 className="block h-full p-7 sm:p-8 rounded-2xl border border-white/10 bg-white/5 hover:border-white/25 transition-colors"
               >
                 <span className="text-si-teal text-xs font-semibold tracking-widest uppercase">
-                  Delivery engine
+                  Core practice
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-si-white mt-2 mb-3">
                   Practical AI adoption
@@ -372,7 +370,7 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto">
           <Reveal>
             <h2 className="text-3xl sm:text-4xl font-bold text-si-white mb-3">
-              Industries we work across
+              Applications across industries
             </h2>
             <p className="text-si-white-muted leading-relaxed max-w-2xl mb-10">
               The same discipline, shaped to your sector.
@@ -452,15 +450,13 @@ export default function HomePage() {
               Start with a clear, honest look at where you are.
             </h2>
             <p className="text-si-white-muted leading-relaxed mb-10">
-              The AI Readiness Assessment is a fixed-price first step. No jargon, no
-              lock-in, no pressure. You come away knowing exactly where AI can help
-              your business and what it will take.
+              Start with a conversation about your business, whether you need staff training, a tailored workflow or a broader implementation programme.
             </p>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
             >
-              Book an AI Readiness Assessment
+              Discuss your AI opportunities
             </Link>
           </Reveal>
         </div>
