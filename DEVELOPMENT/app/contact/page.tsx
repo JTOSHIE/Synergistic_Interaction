@@ -23,8 +23,8 @@ const steps = [
   },
   {
     number: '02',
-    title: 'The assessment',
-    body: 'A fixed-price review of how you work and where AI can genuinely help, with a plain roadmap at the end.',
+    title: 'Agree the scope',
+    body: 'We agree the right engagement, deliverables and cost before work begins.',
   },
   {
     number: '03',
@@ -56,9 +56,7 @@ export default function ContactPage() {
             Start with a conversation, not a commitment
           </h1>
           <p className="text-lg text-si-white-muted leading-relaxed">
-            The first step is a fixed-price AI Readiness Assessment. Before that, a
-            quick chat to see whether we are a fit costs you nothing. No jargon, no
-            pressure, no lock-in.
+            Whether you need a practical workshop, an AI readiness assessment, a tailored workflow or ongoing support, start with a conversation about your business.
           </p>
         </div>
       </section>
@@ -107,6 +105,7 @@ export default function ContactPage() {
             </p>
           </Reveal>
           <Reveal>
+            <p className="text-si-white-muted text-sm mb-4">Please do not include confidential or sensitive information in this public enquiry form.</p>
             <ContactForm />
           </Reveal>
         </div>
@@ -121,7 +120,7 @@ export default function ContactPage() {
           <Reveal>
             <div className="grid sm:grid-cols-2 gap-5">
               <a
-                href="mailto:jt@synergisticinteraction.com.au?subject=AI%20Readiness%20Assessment"
+                href="mailto:jt@synergisticinteraction.com.au?subject=AI%20Enquiry"
                 className="block p-6 rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:border-si-teal/40 hover:shadow-[0_14px_40px_-18px_rgba(0,201,167,0.45)] motion-safe:hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal"
               >
                 <span className="text-si-teal text-xs font-semibold tracking-widest uppercase">
@@ -145,10 +144,10 @@ export default function ContactPage() {
 
           <div className="mt-10 text-center">
             <a
-              href="mailto:jt@synergisticinteraction.com.au?subject=AI%20Readiness%20Assessment"
+              href="mailto:jt@synergisticinteraction.com.au?subject=AI%20Enquiry"
               className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
             >
-              Email us to book your assessment
+              Email us to discuss your requirements
             </a>
           </div>
 
