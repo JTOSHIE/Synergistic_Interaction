@@ -126,13 +126,7 @@ export default function AboutPage() {
               We build, we do not just advise
             </h2>
             <p className="text-si-white-muted leading-relaxed">
-              There is no shortage of consultants who will hand you a strategy and
-              leave. This is different. The work described across this site, the
-              document systems, the review and investigation, the research, the
-              trained teams, is work we have built and run hands-on, daily, across
-              legal, retail, wholesale and more. We know what it takes to make AI
-              work in a real business because we do it, not because we read about
-              it.
+              We combine business transformation, technology implementation and Agile delivery with hands-on AI enablement. Our focus is practical workforce training, repeatable workflows and solutions that your organisation can own and improve over time.
             </p>
           </Reveal>
         </div>
@@ -181,7 +175,7 @@ export default function AboutPage() {
               href="/contact"
               className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
             >
-              Book an AI Readiness Assessment
+              Discuss your requirements
             </Link>
           </Reveal>
         </div>
