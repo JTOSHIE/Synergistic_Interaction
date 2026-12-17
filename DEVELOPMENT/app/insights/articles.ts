@@ -52,7 +52,7 @@ export const articles: Article[] = [
       { type: 'h2', text: 'It is also the standard Australia is setting.' },
       {
         type: 'p',
-        text: "This is not only good practice, it is the direction of policy. Human oversight is one of the core principles of Australia's national AI ethics framework, and the updated Privacy Act expects businesses to be transparent about decisions made by automated systems. A business that builds a human checkpoint into its AI from the start is not bolting compliance on later. It is already working to the standard.",
+        text: "Human oversight is a useful part of responsible AI adoption. Australian privacy obligations depend on the organisation and the way automated decisions are made. A human checkpoint can help manage risk but is not by itself a guarantee of compliance.",
       },
       {
         type: 'p',
@@ -173,7 +173,7 @@ export const articles: Article[] = [
       { type: 'h2', text: 'What Australia now expects.' },
       {
         type: 'p',
-        text: 'This is no longer just good manners. The updated Australian Privacy Act expects businesses to be transparent about decisions made by automated systems. The national AI ethics framework sets human oversight, fairness, accountability and transparency as the standard for responsible AI. The direction is clear, and it points straight at the discipline described above.',
+        text: 'Australian privacy and other obligations depend on the organisation, the data and the use case. Human oversight, fairness, accountability and transparency help guide responsible adoption, alongside an assessment of applicable requirements.',
       },
       { type: 'h2', text: 'You do not need a compliance department.' },
       {
