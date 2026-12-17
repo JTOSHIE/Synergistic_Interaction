@@ -16,6 +16,8 @@ export const metadata: Metadata = {
 };
 
 const capabilities = [
+  { title: 'AI readiness and strategy', body: 'We assess your existing tools, business processes and priorities, identify practical opportunities and agree a roadmap suited to your budget and risk profile.', where: 'Leadership teams, businesses starting their AI journey and organisations reviewing existing investments.', Icon: ShieldCheck },
+  { title: 'Staff training and AI adoption', body: 'Hands-on workshops, individual coaching and role-specific exercises help your people develop confidence, verify outputs and build repeatable working practices.', where: 'Teams across business operations, administration, management and professional services.', Icon: Brain },
   {
     title: 'Bespoke AI knowledge systems',
     body: 'The difference between using AI and using it well is configuration. We build instruction sets that capture your domain language, your people and accounts, your fixed figures, your house style and your rules. AI then works to your standard, consistently, across every member of your team and over time, instead of starting from scratch and drifting every session.',
@@ -73,12 +75,10 @@ export default function CapabilitiesPage() {
             Capabilities
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold text-si-white mb-6 leading-tight">
-            Bespoke AI, built around the work you actually do
+            Practical AI capabilities for your business
           </h1>
           <p className="text-lg text-si-white-muted leading-relaxed">
-            Not generic training. Not off-the-shelf automation bolted on.
-            Purpose-built AI capability configured to your business, your
-            standards and your people, with a human always in the loop.
+            From workforce training to tailored workflows, we help your people adopt AI confidently and responsibly.
           </p>
         </div>
       </section>
@@ -131,14 +131,13 @@ export default function CapabilitiesPage() {
               Not sure which of these your business needs?
             </h2>
             <p className="text-si-white-muted leading-relaxed mb-10">
-              That is exactly what the assessment is for. We work out where AI will
-              help you most, then build only what earns its place.
+              Start with a workshop, an assessment or a specific business challenge. We tailor the engagement to your needs.
             </p>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
             >
-              Book an AI Readiness Assessment
+              Discuss your requirements
             </Link>
           </Reveal>
         </div>
