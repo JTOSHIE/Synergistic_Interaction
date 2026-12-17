@@ -54,14 +54,14 @@ export async function POST(request: Request) {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     return jsonMessage(
-      'The assistant is briefly unavailable. In the meantime, you can book a fixed-price AI Readiness Assessment via the contact page, or email jt@synergisticinteraction.com.au.',
+      'The assistant is briefly unavailable. In the meantime, you can discuss your requirements via the contact page, or email jt@synergisticinteraction.com.au.',
     );
   }
 
   const ip = clientIp(request);
   if (isRateLimited(ip)) {
     return jsonMessage(
-      'You have sent a lot of messages in a short time. The best next step is to book an assessment and speak with a person. You can do that on the contact page, or email jt@synergisticinteraction.com.au.',
+      'You have sent a lot of messages in a short time. The best next step is to contact us and speak with a person. You can do that on the contact page, or email jt@synergisticinteraction.com.au.',
       429,
     );
   }
@@ -112,7 +112,7 @@ export async function POST(request: Request) {
         } catch {
           controller.enqueue(
             encoder.encode(
-              ' Sorry, something went wrong on my end. Please try again, or book an assessment via the contact page.',
+              ' Sorry, something went wrong on my end. Please try again, or contact us via the contact page.',
             ),
           );
         } finally {
@@ -126,7 +126,7 @@ export async function POST(request: Request) {
     });
   } catch {
     return jsonMessage(
-      'Sorry, the assistant ran into a problem. Please try again shortly, or book a fixed-price AI Readiness Assessment via the contact page.',
+      'Sorry, the assistant ran into a problem. Please try again shortly, or discuss your requirements via the contact page.',
     );
   }
 }
