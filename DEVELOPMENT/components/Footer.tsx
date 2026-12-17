@@ -5,6 +5,8 @@ import Image from 'next/image';
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Capabilities', href: '/capabilities' },
+  { label: 'AI Training', href: '/training' },
+  { label: 'Privacy', href: '/privacy' },
   { label: 'Approach', href: '/approach' },
   { label: 'Industries', href: '/industries' },
   { label: 'Category Management', href: '/category-management' },
@@ -31,10 +33,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-si-white-muted text-sm leading-relaxed max-w-md">
-              Synergistic Interaction is a specialist category management and AI
-              adoption consultancy for Australian businesses. Deep retail
-              expertise, the right tools, staff trained, and a human always in
-              the loop.
+              Synergistic Interaction helps Australian businesses adopt AI through practical workforce training, tailored workflows and responsible implementation. Our specialist category management practice supports retailers and suppliers.
             </p>
           </div>
 
