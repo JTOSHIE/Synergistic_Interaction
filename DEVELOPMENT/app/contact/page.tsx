@@ -11,7 +11,7 @@ import ContactForm from '@/components/ContactForm';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Start with a fixed-price AI Readiness Assessment. A quick chat to see whether we are a fit costs you nothing. No jargon, no pressure, no lock-in.',
+    'Discuss workforce training, practical AI adoption, workflow development or specialist category management.',
   alternates: { canonical: '/contact' },
 };
 
@@ -65,9 +65,7 @@ export default function ContactPage() {
       <section className="py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto">
           <p className="text-si-white-muted leading-relaxed">
-            We work with established Australian businesses and professional
-            practices, the ones too busy to ignore AI and too small to have anyone
-            to lead it. If that sounds like you, we should talk.
+            We assist Australian businesses and professional practices at different stages of adoption, from individual teams exploring AI to organisations developing shared workflows.
           </p>
         </div>
       </section>
@@ -105,7 +103,7 @@ export default function ContactPage() {
             </p>
           </Reveal>
           <Reveal>
-            <p className="text-si-white-muted text-sm mb-4">Please do not include confidential or sensitive information in this public enquiry form.</p>
+            <p className="text-si-white-muted text-sm mb-4">Please do not include confidential or sensitive information in this public enquiry form. See our <a href="/privacy" className="text-si-teal underline">website privacy notice</a>.</p>
             <ContactForm />
           </Reveal>
         </div>
