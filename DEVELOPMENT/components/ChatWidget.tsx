@@ -45,15 +45,17 @@ export default function ChatWidget() {
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const wasOpen = useRef(false);
   const endRef = useRef<HTMLDivElement>(null);
 
   // Move focus into the panel on open, and back to the trigger on close.
   useEffect(() => {
     if (open) {
       inputRef.current?.focus();
-    } else {
+    } else if (wasOpen.current) {
       triggerRef.current?.focus();
     }
+    wasOpen.current = open;
   }, [open]);
 
   // Keep the message list scrolled to the latest content.
@@ -72,7 +74,7 @@ export default function ChatWidget() {
   }, [open]);
 
   async function send(text: string) {
-    const trimmed = text.trim();
+    const trimmed = text.trim().slice(0, 4000);
     if (!trimmed || isStreaming) return;
 
     const nextMessages: Message[] = [...messages, { role: 'user', content: trimmed }];
@@ -85,7 +87,7 @@ export default function ChatWidget() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: nextMessages }),
+        body: JSON.stringify({ messages: nextMessages.slice(-10) }),
       });
 
       const contentType = res.headers.get('Content-Type') ?? '';
@@ -178,7 +180,7 @@ export default function ChatWidget() {
           id="si-assistant-panel"
           role="dialog"
           aria-label="Synergistic Interaction assistant"
-          className={`fixed z-50 flex flex-col border border-white/10 bg-si-bg-secondary shadow-2xl shadow-black/40 inset-0 rounded-none sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[600px] sm:max-h-[calc(100vh-8rem)] sm:w-[400px] sm:rounded-2xl ${
+          className={`fixed z-50 flex flex-col border border-white/10 bg-si-bg-secondary shadow-2xl shadow-black/40 inset-0 h-[100dvh] rounded-none sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[600px] sm:max-h-[calc(100dvh-8rem)] sm:w-[400px] sm:rounded-2xl ${
             reduced ? '' : 'animate-fade-in'
           }`}
         >
@@ -202,7 +204,7 @@ export default function ChatWidget() {
 
           {/* Messages */}
           <div
-            className="flex-1 overflow-y-auto p-4 space-y-3"
+            className="min-h-0 flex-1 overflow-y-auto p-4 space-y-3"
             role="log"
             aria-live="polite"
             aria-label="Conversation"
@@ -273,10 +275,11 @@ export default function ChatWidget() {
               ref={inputRef}
               type="text"
               value={input}
+              maxLength={4000}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type your message"
               autoComplete="off"
-              className="flex-1 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-si-white placeholder:text-si-white-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal"
+              className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm text-si-white placeholder:text-si-white-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal"
             />
             <button
               type="submit"
