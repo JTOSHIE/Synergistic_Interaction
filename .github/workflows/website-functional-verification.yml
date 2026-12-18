@@ -17,7 +17,7 @@ jobs:
         run: |
           python - <<'PY'
           from playwright.sync_api import sync_playwright, expect
-          import traceback
+          import traceback, re
           BASE = 'https://synergisticinteraction.com.au'
           paths = ['/', '/capabilities', '/training', '/approach', '/about', '/industries', '/contact', '/category-management', '/privacy', '/insights', '/readiness']
           failures = []
@@ -71,8 +71,14 @@ jobs:
                       panel.get_by_role('button',name='Send message').click()
                   response=result.value
                   assert response.ok, f'Chat HTTP {response.status}'
-                  expect(panel.locator('[role="log"] > div').last).to_contain_text('train',ignore_case=True,timeout=45000)
-                  body=panel.locator('[role="log"] > div').last.inner_text()
+                  replies=panel.locator('[role="log"] > div.flex.justify-start > div[class*="max-w-"]')
+                  expect(replies).to_have_count(2,timeout=45000)
+                  expect(replies.last).to_contain_text(re.compile(r'train|workshop|coaching', re.I),timeout=45000)
+                  panel.locator('#si-assistant-input').fill('QA completion check')
+                  expect(panel.get_by_role('button',name='Send message')).to_be_enabled(timeout=45000)
+                  panel.locator('#si-assistant-input').fill('')
+                  body=replies.last.inner_text()
+                  print('Assistant response rendered:', body[:240])
                   assert 'sorry' not in body.lower() and 'unavailable' not in body.lower(), 'Fallback response'
                   assert 'train' in body.lower() or 'workshop' in body.lower() or 'coaching' in body.lower(), 'Unexpected response'
                   expect(panel.get_by_role('button',name='Send message')).to_be_disabled()
