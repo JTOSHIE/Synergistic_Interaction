@@ -28,11 +28,11 @@ const questions: Question[] = [
     ],
   },
   {
-    q: 'How document-heavy is your work, reports, proposals, correspondence, records?',
+    q: 'How well have you identified suitable AI use cases in your business?',
     options: [
-      { label: 'Light', score: 1 },
-      { label: 'Moderate', score: 2 },
-      { label: 'It is most of what we do', score: 3 },
+      { label: 'Not yet identified', score: 1 },
+      { label: 'Some opportunities identified', score: 2 },
+      { label: 'Prioritised use cases with agreed objectives', score: 3 },
     ],
   },
   {
@@ -109,6 +109,7 @@ export default function ReadinessCheck() {
       sum + (optionIndex === null ? 0 : questions[questionIndex]!.options[optionIndex]!.score),
     0,
   );
+  const governanceGap = [2, 4].some(i => selected[i] !== null && questions[i]!.options[selected[i]!]!.score < 3);
   const tier = tiers.find((t) => total >= t.min && total <= t.max) ?? tiers[0]!;
 
   function choose(questionIndex: number, optionIndex: number) {
@@ -131,14 +132,16 @@ export default function ReadinessCheck() {
           <p className="text-si-teal text-xs font-semibold tracking-widest uppercase mb-3">
             Your result
           </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">{tier.heading}</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">{governanceGap && tier.heading === 'Ready to scale' ? 'Strengthen your controls before scaling' : tier.heading}</h2>
           <p className="text-si-white-muted leading-relaxed mb-8">{tier.body}</p>
+          {governanceGap && <p className="text-si-white-muted text-sm mb-6">Before expanding AI use, agree clear information-handling rules and consistent human review of important outputs.</p>}
+          <p className="text-si-white-muted text-xs mb-6">This self-check is indicative only, not a security, privacy or compliance assessment.</p>
           <div className="flex flex-col sm:flex-row gap-4">
             <Link
               href="/contact"
               className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
             >
-              Book an AI Readiness Assessment
+              Discuss your next steps
             </Link>
             <button
               type="button"
