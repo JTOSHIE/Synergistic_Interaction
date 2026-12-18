@@ -45,11 +45,12 @@ const pains = [
 ];
 
 const capabilities = [
+  { title: 'AI readiness and strategy', body: 'Prioritise practical opportunities and choose a roadmap suited to your business, budget and risk profile.', Icon: ClipboardList },
   { title: 'Staff training and AI adoption', body: 'Hands-on coaching and role-specific workshops to help your people use AI confidently and responsibly.', Icon: Brain },
   { title: 'Workflow improvement and automation', body: 'Identify repetitive tasks and establish practical, repeatable workflows with appropriate human oversight.', Icon: Wrench },
   {
     title: 'Bespoke AI knowledge systems',
-    body: 'Your house style, language and rules captured once, so AI stays consistent across your team and over time.',
+    body: 'Capture your house style, language and rules in reusable instructions, with regular review.',
     Icon: Brain,
   },
   {
@@ -64,7 +65,7 @@ const capabilities = [
   },
   {
     title: 'Research, analysis and verification',
-    body: 'Deep research cross-checked across more than one AI, with sources you can trust.',
+    body: 'Research supported by original sources and human verification.',
     Icon: ShieldCheck,
   },
 ];
@@ -73,7 +74,7 @@ const steps = [
   {
     number: '01',
     title: 'Assess',
-    body: 'A fixed-price AI Readiness Assessment. We map how you work, what you already have, and where the quick wins are, then hand back a plain roadmap.',
+    body: 'Understand your people, processes and priorities. Start with a workshop, an assessment or a specific challenge.',
     Icon: ClipboardList,
   },
   {
@@ -85,7 +86,7 @@ const steps = [
   {
     number: '03',
     title: 'Support',
-    body: 'Light-touch support as the tools change, so you stay current without hiring anyone.',
+    body: 'Measure the results, refine workflows and support your team as its capability develops.',
     Icon: LifeBuoy,
   },
 ];
@@ -101,8 +102,8 @@ const industries = [
 ];
 
 const outcomes = [
-  { title: 'Capability', body: 'Higher-quality output at greater volume than before.' },
-  { title: 'Consistency', body: 'Your standard, held across every person and every document.' },
+  { title: 'Capability', body: 'Aim for useful, consistent outputs with appropriate review.' },
+  { title: 'Consistency', body: 'Shared templates and instructions help teams work to agreed standards.' },
   { title: 'Speed', body: 'Reduce repetitive work and improve turnaround where suitable.' },
   { title: 'Resilience', body: 'Knowledge captured in the system, not stuck in one person.' },
   { title: 'Cost discipline', body: 'Your experts spend their time where it actually counts.' },
@@ -173,8 +174,29 @@ export default function HomePage() {
           <div className="grid sm:grid-cols-2 gap-5">
             <Reveal>
               <Link
-                href="/category-management"
+                href="/capabilities"
                 className="block h-full p-7 sm:p-8 rounded-2xl border border-si-teal/30 bg-si-teal/5 hover:border-si-teal/60 transition-colors"
+              >
+                <span className="text-si-teal text-xs font-semibold tracking-widest uppercase">
+                  Core practice
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold text-si-white mt-2 mb-3">
+                  AI enablement and business improvement
+                </h3>
+                <p className="text-si-white-muted leading-relaxed mb-4">
+                  Readiness assessments, the right tools and workflows, staff
+                  training and bespoke AI systems, with a human always in the
+                  loop. For established Australian businesses and practices.
+                </p>
+                <span className="inline-flex items-center gap-1 text-si-teal text-sm font-medium">
+                  See the capabilities <span aria-hidden="true">&rarr;</span>
+                </span>
+              </Link>
+            </Reveal>
+            <Reveal delay={80}>
+              <Link
+                href="/category-management"
+                className="block h-full p-7 sm:p-8 rounded-2xl border border-white/10 bg-white/5 hover:border-white/25 transition-colors"
               >
                 <span className="text-si-teal text-xs font-semibold tracking-widest uppercase">
                   Specialist practice
@@ -190,27 +212,6 @@ export default function HomePage() {
                 </p>
                 <span className="inline-flex items-center gap-1 text-si-teal text-sm font-medium">
                   Explore the practice <span aria-hidden="true">&rarr;</span>
-                </span>
-              </Link>
-            </Reveal>
-            <Reveal delay={80}>
-              <Link
-                href="/capabilities"
-                className="block h-full p-7 sm:p-8 rounded-2xl border border-white/10 bg-white/5 hover:border-white/25 transition-colors"
-              >
-                <span className="text-si-teal text-xs font-semibold tracking-widest uppercase">
-                  Core practice
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-si-white mt-2 mb-3">
-                  Practical AI adoption
-                </h3>
-                <p className="text-si-white-muted leading-relaxed mb-4">
-                  Readiness assessments, the right tools and workflows, staff
-                  training and bespoke AI systems, with a human always in the
-                  loop. For established Australian businesses and practices.
-                </p>
-                <span className="inline-flex items-center gap-1 text-si-teal text-sm font-medium">
-                  See the capabilities <span aria-hidden="true">&rarr;</span>
                 </span>
               </Link>
             </Reveal>
