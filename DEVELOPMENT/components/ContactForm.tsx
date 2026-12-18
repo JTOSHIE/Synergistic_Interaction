@@ -56,7 +56,7 @@ export default function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div className="p-8 rounded-2xl border border-si-teal/30 bg-si-teal/5 text-center">
+      <div role="status" className="p-8 rounded-2xl border border-si-teal/30 bg-si-teal/5 text-center">
         <p className="text-si-white font-semibold text-lg mb-2">Thanks, we have it.</p>
         <p className="text-si-white-muted text-sm leading-relaxed">
           Your message is on its way. We will come back to you within one
@@ -67,7 +67,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="cf-name" className="block text-si-white-muted text-sm mb-1.5">
@@ -75,6 +75,7 @@ export default function ContactForm() {
           </label>
           <input
             id="cf-name"
+            maxLength={120}
             type="text"
             required
             autoComplete="name"
@@ -90,6 +91,7 @@ export default function ContactForm() {
           </label>
           <input
             id="cf-email"
+            maxLength={200}
             type="email"
             required
             autoComplete="email"
@@ -108,6 +110,7 @@ export default function ContactForm() {
           </label>
           <input
             id="cf-organisation"
+            maxLength={200}
             type="text"
             autoComplete="organization"
             value={organisation}
@@ -122,6 +125,7 @@ export default function ContactForm() {
           </label>
           <input
             id="cf-phone"
+            maxLength={60}
             type="tel"
             autoComplete="tel"
             value={phone}
@@ -138,6 +142,7 @@ export default function ContactForm() {
         </label>
         <textarea
           id="cf-message"
+          maxLength={4000}
           required
           rows={5}
           value={message}
