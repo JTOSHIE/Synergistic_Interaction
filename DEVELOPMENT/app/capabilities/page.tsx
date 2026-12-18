@@ -19,36 +19,36 @@ const capabilities = [
   { title: 'AI readiness and strategy', body: 'We assess your existing tools, business processes and priorities, identify practical opportunities and agree a roadmap suited to your budget and risk profile.', where: 'Leadership teams, businesses starting their AI journey and organisations reviewing existing investments.', Icon: ShieldCheck },
   { title: 'Staff training and AI adoption', body: 'Hands-on workshops, individual coaching and role-specific exercises help your people develop confidence, verify outputs and build repeatable working practices.', where: 'Teams across business operations, administration, management and professional services.', Icon: Brain },
   {
-    title: 'Bespoke AI knowledge systems',
-    body: 'The difference between using AI and using it well is configuration. We build instruction sets that capture your domain language, your people and accounts, your fixed figures, your house style and your rules. AI then works to your standard, consistently, across every member of your team and over time, instead of starting from scratch and drifting every session.',
+    title: 'AI workspaces and knowledge systems',
+    body: 'The difference between using AI and using it well is configuration. We build instruction sets that capture your domain language, your people and accounts, your fixed figures, your house style and your rules. Reusable instructions help your team work consistently, with outputs reviewed against agreed standards.',
     where:
       'Any business where consistency of language, figures and standards is the value. Long-running projects, multi-person teams, and regulated work.',
     Icon: Brain,
   },
   {
-    title: 'Document production at scale',
+    title: 'Document creation and business communication',
     body: 'Reports, proposals, board papers, templates and customer-facing documents produced to your standard, with the quality checks built in. Custom dictionaries, brand terminology and formatting applied automatically. One source of content, output as Word, PDF, spreadsheet or plain text, and ready for audio review or translation where you need it.',
     where:
       'Professional services, board and regulatory documents, technical documentation, branded reports and contract templates.',
     Icon: FileText,
   },
   {
-    title: 'Review and investigation at scale',
+    title: 'Information review and knowledge management',
     body: 'Large volumes of email, documents and records read, indexed and made searchable. Every item catalogued with its date, type, the people involved, a key extract and its source, with related items cross-referenced. An unmanageable pile becomes a working record you can actually use.',
     where:
       'Due diligence, audits and reviews, investigations, archive and knowledge migration, and account and contract verification.',
     Icon: FolderSearch,
   },
   {
-    title: 'Research, analysis and verification',
-    body: 'Deep research and analysis across many sources, synthesised into clear, citation-backed deliverables. Claims and figures cross-checked across more than one AI, so you are not relying on a single model, and primary sources verified rather than assumed.',
+    title: 'Research, analysis and decision support',
+    body: 'Deep research and analysis across many sources, synthesised into clear, citation-backed deliverables. Claims and figures are checked against original sources. Additional models can help identify discrepancies, but agreement between models is not proof of accuracy.',
     where:
       'Market and competitor research, regulatory mapping, opportunity assessment, technical due diligence and scenario planning.',
     Icon: ShieldCheck,
   },
   {
-    title: 'Governed automation and AI agents',
-    body: 'Where it makes sense, we automate the repetitive work and connect AI into your existing systems. The difference is governance. Nothing important runs unsupervised. High-stakes actions pause for a person to approve, which is exactly the pattern now expected of responsible AI in business. You get the speed of automation without handing over the steering wheel.',
+    title: 'Workflow improvement and automation',
+    body: 'Where it makes sense, we automate the repetitive work and connect AI into your existing systems. The difference is governance. Nothing important runs unsupervised. High-impact actions are designed with appropriate human approval checkpoints. You get the speed of automation without handing over the steering wheel.',
     where:
       'High-volume processing, repetitive admin, and multi-step workflows that span several systems.',
     Icon: Workflow,
@@ -115,10 +115,7 @@ export default function CapabilitiesPage() {
               The same model. A completely different result.
             </h2>
             <p className="text-si-white-muted leading-relaxed">
-              Out of the box, AI produces ordinary output. Configured to your
-              business, it produces remarkable output. That configuration is the
-              work. It is what turns AI from a novelty your staff dabble with into a
-              capability your business runs on.
+              Useful AI adoption combines suitable tools, business context, practical training and review. We test workflows against agreed requirements before recommending wider use.
             </p>
           </Reveal>
         </div>
