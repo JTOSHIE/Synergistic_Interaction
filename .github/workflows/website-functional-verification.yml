@@ -1,0 +1,95 @@
+name: Website functional verification
+on:
+  push:
+    branches: [website-functional-qa-dec2026]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install browser test tooling
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Check public site
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          import traceback
+          BASE = 'https://synergisticinteraction.com.au'
+          paths = ['/', '/capabilities', '/training', '/approach', '/about', '/industries', '/contact', '/category-management', '/privacy', '/insights', '/readiness']
+          failures = []
+          def run(name, fn):
+              try:
+                  fn()
+                  print('PASS:', name, flush=True)
+              except Exception as e:
+                  failures.append(name)
+                  print('FAIL:', name, str(e)[:350], flush=True)
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              for width,height in [(390,844),(768,1024),(1440,900)]:
+                  ctx=browser.new_context(viewport={'width':width,'height':height}, reduced_motion='reduce')
+                  page=ctx.new_page()
+                  for path in paths:
+                      def check():
+                          response=page.goto(BASE+path,wait_until='domcontentloaded')
+                          assert response and response.status==200, 'HTTP failure'
+                          expect(page.locator('h1').first).to_be_visible()
+                          page.evaluate('document.fonts.ready')
+                          assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 2'), 'horizontal overflow'
+                          assert page.locator('a[href="/training"]').count()>0
+                      run(f'{width}px {path}', check)
+                  if width<1280:
+                      def nav():
+                          page.goto(BASE)
+                          page.get_by_role('button',name='Open menu').click()
+                          page.locator('#si-mobile-nav').get_by_role('link',name='AI Training').click()
+                          expect(page).to_have_url(BASE+'/training')
+                      run(f'{width}px mobile menu',nav)
+                  ctx.close()
+              ctx=browser.new_context(viewport={'width':390,'height':844},reduced_motion='reduce')
+              page=ctx.new_page()
+              def readiness():
+                  page.goto(BASE+'/readiness')
+                  choices=['AI is part of how some of our work gets done','Prioritised use cases with agreed objectives','Not in any consistent way','Most have a clear idea','Yes, clear rules','We are going well and want to scale it properly']
+                  for choice in choices: page.get_by_role('button',name=choice,exact=True).click()
+                  page.get_by_role('button',name='See my result').click()
+                  expect(page.get_by_role('heading',name='Strengthen your controls before scaling')).to_be_visible()
+                  page.get_by_role('button',name='Start again').click()
+                  expect(page.get_by_role('button',name='See my result')).to_be_disabled()
+              run('Readiness scoring and reset',readiness)
+              def chat():
+                  page.goto(BASE)
+                  page.get_by_role('button',name='Open the assistant').click()
+                  panel=page.locator('#si-assistant-panel')
+                  expect(panel).to_be_visible()
+                  panel.locator('#si-assistant-input').fill('What types of workforce AI training do you offer?')
+                  with page.expect_response(lambda r: '/api/chat' in r.url, timeout=45000) as result:
+                      panel.get_by_role('button',name='Send message').click()
+                  response=result.value
+                  assert response.ok, f'Chat HTTP {response.status}'
+                  body=response.text()
+                  assert 'sorry' not in body.lower() and 'unavailable' not in body.lower(), 'Fallback response'
+                  assert 'train' in body.lower() or 'workshop' in body.lower() or 'coaching' in body.lower(), 'Unexpected response'
+                  expect(panel.get_by_role('button',name='Send message')).to_be_disabled()
+                  panel.get_by_role('button',name='Close the assistant').click()
+                  expect(panel).to_have_count(0)
+              run('Live AI assistant',chat)
+              def contact():
+                  page.goto(BASE+'/contact')
+                  page.locator('#cf-name').fill('Website QA test')
+                  page.locator('#cf-email').fill('jt@synergisticinteraction.com.au')
+                  page.locator('#cf-message').fill('Automated functional verification of the Synergistic Interaction contact form. This is a test only; no reply required.')
+                  with page.expect_response(lambda r: '/api/contact' in r.url, timeout=45000) as result:
+                      page.get_by_role('button',name='Send message',exact=True).click()
+                  response=result.value
+                  assert response.ok and response.json().get('ok') is True, f'Contact HTTP {response.status}'
+                  expect(page.get_by_text('Thanks, we have it.')).to_be_visible()
+              run('Contact form submission to business inbox',contact)
+              browser.close()
+          print('Failed checks:', failures)
+          assert not failures, 'Functional verification failed'
+          PY
