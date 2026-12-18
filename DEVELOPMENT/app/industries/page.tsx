@@ -44,12 +44,12 @@ const sectors = [
   },
   {
     name: 'Medical and allied health',
-    body: 'Patient communication, multilingual support for diverse communities, documentation discipline and research synthesis, always with appropriate clinical oversight and strict privacy controls.',
+    body: 'Potential applications include non-clinical administration, approved communication templates, documentation workflows and research synthesis. Clinical or patient information requires separately agreed privacy and professional controls.',
     Icon: Stethoscope,
   },
   {
     name: 'Law firms and practices',
-    body: 'A great deal of legal work is back-end production, and that is where AI helps. Document creation and drafting support, research and verification, and evidence and document review and cataloguing, all under the build, review and approve discipline, where AI produces and the qualified practitioner edits, corrects and signs off. The judgement, and the accountability, stay with the practitioner.',
+    body: 'Potential applications include drafting support, document organisation and research, subject to professional obligations and appropriate approval. Document creation and drafting support, research and verification, and evidence and document review and cataloguing, all under the build, review and approve discipline, where AI produces and the qualified practitioner edits, corrects and signs off. The judgement, and the accountability, stay with the practitioner.',
     Icon: Scale,
   },
 ];
@@ -145,8 +145,7 @@ export default function IndustriesPage() {
               Not sure where AI fits your sector?
             </h2>
             <p className="text-si-white-muted leading-relaxed mb-10">
-              The readiness assessment is built to answer exactly that, for your
-              business specifically.
+              We can discuss a practical workshop, a readiness assessment or a workflow tailored to your sector.
             </p>
             <Link
               href="/contact"
