@@ -13,26 +13,26 @@ import JsonLd from '@/components/JsonLd';
 export const metadata: Metadata = {
   title: 'Approach',
   description:
-    'How we get AI working in your business, safely. A simple repeatable method, the right tools for your setup and budget, and a build-review-approve discipline that keeps your people and your judgement in charge.',
+    'How we get AI working responsibly in your business. A simple repeatable method, the right tools for your setup and budget, and a build-review-approve discipline that keeps your people and your judgement in charge.',
   alternates: { canonical: '/approach' },
 };
 
 const steps = [
   {
     number: '01',
-    title: 'Discovery',
+    title: 'Understand the business',
     body: 'We sit with your business and learn the actual work. Not the org chart, the real day to day. What your people do, what slows them down, and where the time goes.',
     Icon: Compass,
   },
   {
     number: '02',
-    title: 'Specification',
-    body: 'We write the brief that AI works from. Your language, your people and figures, your house style, your rules and your standards. You review it, and you own it.',
+    title: 'Identify and prioritise opportunities',
+    body: 'We agree priorities, risks, success measures and business-specific instructions before selecting the right tools and workflows.',
     Icon: PenLine,
   },
   {
     number: '03',
-    title: 'Build',
+    title: 'Configure and implement',
     body: 'We build the workflows, templates and tools, and test them against your real work rather than a demo.',
     Icon: Hammer,
   },
@@ -44,8 +44,8 @@ const steps = [
   },
   {
     number: '05',
-    title: 'Iterate',
-    body: 'We tune the setup as the work shows us more. It improves with use, so you are never stuck with a one-off deployment.',
+    title: 'Measure, improve and scale',
+    body: 'We review adoption, turnaround, quality and feedback against agreed measures, then refine or expand the workflows that demonstrate value.',
     Icon: RefreshCw,
   },
 ];
@@ -73,7 +73,7 @@ const faqs = [
   },
   {
     q: 'Is my data safe?',
-    a: 'We configure tools to respect your privacy and confidentiality requirements and to keep your data where it is allowed to live. Where it is required, we work entirely inside your own environment.',
+    a: 'We assess the intended data use, provider terms, access controls and confidentiality requirements before recommending tools. Where feasible and required, we configure workflows in your approved environment.',
   },
   {
     q: 'Will this replace my staff?',
@@ -81,7 +81,7 @@ const faqs = [
   },
   {
     q: 'How do you keep it accurate?',
-    a: 'Nothing important goes out without a human review and sign-off, and we cross-check facts across more than one AI rather than trusting a single model.',
+    a: 'Important outputs require human review and sign-off. We check claims against original sources, using additional models where helpful to identify discrepancies.',
   },
 ];
 
