@@ -68,7 +68,8 @@ export async function POST(request: Request) {
 
   let messages: ClientMessage[] = [];
   try {
-    const body = (await request.json()) as { messages?: unknown };
+    const body = (await request.json()) as { messages?: unknown } | null;
+    if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('Invalid body');
     if (Array.isArray(body.messages)) {
       messages = body.messages
         .filter(
@@ -84,7 +85,7 @@ export async function POST(request: Request) {
     return jsonMessage('Sorry, that request could not be read. Please try again.');
   }
 
-  if (messages.length === 0) {
+  if (messages.length === 0 || messages[messages.length - 1]?.role !== 'user') {
     return jsonMessage('Ask me anything about how Synergistic Interaction can help your business.');
   }
 
