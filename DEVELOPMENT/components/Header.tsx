@@ -34,6 +34,13 @@ export default function Header() {
     setMobileOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === 'Escape') setMobileOpen(false); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [mobileOpen]);
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -90,6 +97,7 @@ export default function Header() {
             className="xl:hidden p-2 rounded-lg text-si-white-muted hover:text-si-white hover:bg-white/5 transition-colors"
             onClick={() => setMobileOpen((o) => !o)}
             aria-expanded={mobileOpen}
+            aria-controls="si-mobile-nav"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           >
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -107,7 +115,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="xl:hidden border-t border-white/10 bg-si-bg/98 backdrop-blur-md" role="dialog" aria-label="Mobile navigation">
+        <div id="si-mobile-nav" className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-si-bg/98 backdrop-blur-md" role="navigation" aria-label="Mobile navigation">
           <div className="max-w-6xl mx-auto px-4 py-4 space-y-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
