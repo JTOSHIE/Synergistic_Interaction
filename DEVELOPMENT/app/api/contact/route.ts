@@ -52,7 +52,9 @@ export async function POST(request: NextRequest) {
 
   let body: Record<string, unknown>;
   try {
-    body = (await request.json()) as Record<string, unknown>;
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid body');
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ ok: false, message: 'That request could not be read. Please try again.' }, { status: 400 });
   }
