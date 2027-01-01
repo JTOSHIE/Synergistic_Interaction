@@ -14,11 +14,11 @@ interface Message {
 }
 
 const GREETING =
-  'Hi, I am the Synergistic Interaction assistant. Ask me about workforce training, AI adoption, workflows or our specialist category management practice. Please do not share confidential or sensitive information.';
+  'Which task takes up too much of your week? I can suggest a worked example or explain how Josh helps a team get started.';
 
 const STARTERS = [
   'What do you actually do?',
-  'What workforce training do you offer?',
+  'How does one-on-one coaching work?',
   'Can you help a business like mine?',
 ];
 
@@ -51,7 +51,7 @@ export default function ChatWidget() {
   // Move focus into the panel on open, and back to the trigger on close.
   useEffect(() => {
     if (open) {
-      inputRef.current?.focus();
+      inputRef.current?.focus({ preventScroll: true });
     } else if (wasOpen.current) {
       triggerRef.current?.focus();
     }
@@ -66,11 +66,31 @@ export default function ChatWidget() {
   // Close on Escape while open.
   useEffect(() => {
     if (!open) return;
+    const panel = document.getElementById('si-assistant-panel');
     function onKey(e: KeyboardEvent) {
+      if (panel && e.key === 'Tab') {
+        const controls = panel.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled)');
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (first && last) {
+          if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       if (e.key === 'Escape') setOpen(false);
     }
+    const behind = document.querySelectorAll<HTMLElement>('body > header, body > main, body > footer, body > .si-skip');
+    behind.forEach(el => { el.inert = true; });
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      behind.forEach(el => { el.inert = false; });
+      window.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   async function send(text: string) {
@@ -161,7 +181,8 @@ export default function ChatWidget() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-controls="si-assistant-panel"
+        hidden={open}
+        aria-controls={open ? 'si-assistant-panel' : undefined} data-chat-launcher="true"
         aria-label={open ? 'Close the assistant' : 'Open the assistant'}
         className={`fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-si-teal text-si-bg shadow-lg shadow-black/30 hover:bg-si-teal-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg ${
           reduced ? '' : 'transition-colors'
@@ -174,13 +195,15 @@ export default function ChatWidget() {
         )}
       </button>
 
+      {open && <div aria-hidden="true" className="si-backdrop" onClick={() => setOpen(false)} />}
       {/* Panel */}
       {open && (
         <div
           id="si-assistant-panel"
+          aria-modal="true"
           role="dialog"
           aria-label="Synergistic Interaction assistant"
-          className={`fixed z-50 flex flex-col border border-white/10 bg-si-bg-secondary shadow-2xl shadow-black/40 inset-0 h-[100dvh] rounded-none sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[600px] sm:max-h-[calc(100dvh-8rem)] sm:w-[400px] sm:rounded-2xl ${
+          className={`fixed z-50 flex flex-col border border-white/10 bg-si-bg-secondary shadow-2xl shadow-black/40 inset-0 h-[100dvh] rounded-none sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[600px] sm:max-h-[calc(100dvh-3rem)] sm:w-[400px] sm:rounded-2xl ${
             reduced ? '' : 'animate-fade-in'
           }`}
         >
@@ -189,7 +212,7 @@ export default function ChatWidget() {
             <div>
               <p className="text-si-white font-semibold">Ask Synergistic Interaction</p>
               <p className="text-si-white-muted text-xs leading-relaxed mt-0.5">
-                AI-generated answers. Messages are sent to our AI provider. Do not share confidential information.
+                AI-generated answers. Messages go to Anthropic. Do not share confidential information.
               </p>
             </div>
             <button
@@ -215,7 +238,7 @@ export default function ChatWidget() {
                 className={m.role === 'user' ? 'flex justify-end' : 'flex justify-start'}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
+                  className={`max-w-[85%] break-words whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     m.role === 'user'
                       ? 'bg-si-teal text-si-bg'
                       : 'bg-white/5 border border-white/10 text-si-white'

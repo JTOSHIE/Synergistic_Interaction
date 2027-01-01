@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 // Shared site constants and structured data used across server components.
 // Sanitise the env value: a stray trailing newline or whitespace in
 // NEXT_PUBLIC_SITE_URL was breaking the robots.txt Sitemap line, the sitemap
@@ -17,7 +18,7 @@ export const organizationJsonLd = {
   logo: `${BASE_URL}/logo.svg`,
   image: `${BASE_URL}/opengraph-image`,
   description:
-    'Practical AI adoption for established Australian businesses and practices. The right tools, staff trained, and a human always in the loop.',
+    'AI training, business process improvement and category management for Australian small and medium businesses.',
   founder: { '@type': 'Person', name: 'Joshua Thompson' },
   areaServed: 'Australia',
   email: 'jt@synergisticinteraction.com.au',
@@ -36,3 +37,17 @@ export const organizationJsonLd = {
     value: '33 686 618 397',
   },
 };
+
+export function pageMeta(path: string, title: string, description: string): Metadata {
+  const url = new URL(path, BASE_URL).href;
+  const full = title + ' | Synergistic Interaction';
+  return {
+    title, description,
+    alternates: { canonical: url, languages: { 'en-AU': url, 'x-default': url } },
+    openGraph: {
+      title: full, description, url, locale: 'en_AU', siteName: 'Synergistic Interaction',
+      type: 'website', images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
+    },
+    twitter: { title: full, description, card: 'summary_large_image', images: ['/twitter-image'] },
+  };
+}

@@ -1,183 +1,205 @@
-// ContactForm: a small enquiry form for the contact page. Client component,
-// controlled inputs, no form libraries. Posts to /api/contact which sends the
-// enquiry by email via Resend. Includes a hidden honeypot field for basic spam
-// protection. Degrades gracefully: if the server cannot send email it returns
-// a message steering the visitor to email directly.
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { track } from '@vercel/analytics';
+import { ArrowRight, Check, ChevronDown, LockKeyhole } from 'lucide-react';
+import styles from './Contact.module.css';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-const inputClass =
-  'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-si-white placeholder-si-white-dim focus:outline-none focus:ring-2 focus:ring-si-teal focus:border-transparent transition';
+const topics = [
+  { key: 'general', label: 'General enquiry' },
+  { key: 'coaching', label: 'One-on-one AI coaching' },
+  { key: 'workshops', label: 'Team workshops' },
+  { key: 'workflows', label: 'Workflow design' },
+  { key: 'advisory', label: 'Business advisory' },
+  { key: 'category', label: 'Category management' },
+  { key: 'readiness', label: 'AI readiness' },
+] as const;
+
+// Both URL values and submitted values are restricted to these public topics.
+function getTopic(key: FormDataEntryValue | null) {
+  return topics.find((topic) => topic.key === key) ?? topics[0];
+}
+
+function topicPrefix(label: string) {
+  return label + '\n\n';
+}
+
+// Keep enough space for any topic so changing it never truncates a written message.
+const maxMessageLength = 4000 - Math.max(...topics.map(({ label }) => topicPrefix(label).length));
+
+function TopicSelect({ initial = 'general' }: { initial?: string }) {
+  return (
+    <div className={styles.selector}>
+      <select id="cf-topic" name="topic" defaultValue={initial} key={initial}>
+        {topics.map(({ key, label }) => <option key={key} value={key}>{label}</option>)}
+      </select>
+      <ChevronDown size={18} aria-hidden="true" />
+    </div>
+  );
+}
+
+function TopicFromURL() {
+  const values = useSearchParams().getAll('topic');
+  return <TopicSelect initial={getTopic(values.length === 1 ? values[0]! : null).key} />;
+}
 
 export default function ContactForm() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [organisation, setOrganisation] = useState('');
-  const [phone, setPhone] = useState('');
-  const [message, setMessage] = useState('');
-  // Honeypot: real visitors never see or fill this field.
-  const [website, setWebsite] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [feedback, setFeedback] = useState('');
+  const [length, setLength] = useState(0);
+  const started = useRef(false);
+  const confirmation = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (status === 'sent') {
+      confirmation.current?.focus({ preventScroll: true });
+      confirmation.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }
+  }, [status]);
+
+  function markStarted() {
+    if (started.current) return;
+    started.current = true;
+    track('enquiry_started');
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (status === 'sending') return;
+
+    const data = new FormData(event.currentTarget);
+    const topic = getTopic(data.get('topic'));
+    const name = String(data.get('name') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+    // The API strips angle brackets. A prefix alone must never count as a message.
+    const missingName = !name.replace(/[<>]/g, '').trim();
+    if (missingName || !message.replace(/[<>]/g, '').trim()) {
+      setStatus('error');
+      setFeedback(missingName ? 'Please add your name.' : 'Please add a short message.');
+      event.currentTarget.querySelector<HTMLElement>(missingName ? '#cf-name' : '#cf-message')?.focus();
+      return;
+    }
+
+    markStarted();
     setStatus('sending');
     setFeedback('');
-
+    const fallback = 'We couldn’t confirm delivery. Please email Josh directly.';
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, organisation, phone, message, website }),
+        body: JSON.stringify({
+          name,
+          email: data.get('email'),
+          organisation: data.get('organisation'),
+          phone: data.get('phone'),
+          message: topicPrefix(topic.label) + message.slice(0, maxMessageLength),
+          website: data.get('website'),
+        }),
       });
-      const data = (await response.json()) as { ok?: boolean; message?: string };
-
-      if (response.ok && data.ok) {
-        setStatus('sent');
-      } else {
+      const result = (await response.json()) as { ok?: boolean; message?: string };
+      if (!response.ok || !result.ok) {
         setStatus('error');
-        setFeedback(
-          data.message ??
-            'That did not go through. Please email jt@synergisticinteraction.com.au directly.',
-        );
+        setFeedback(result.message || fallback);
+        return;
       }
     } catch {
       setStatus('error');
-      setFeedback(
-        'That did not go through. Please email jt@synergisticinteraction.com.au directly.',
-      );
+      setFeedback(fallback);
+      return;
     }
+    setStatus('sent');
+    track('enquiry_accepted');
   }
 
   if (status === 'sent') {
     return (
-      <div role="status" className="p-8 rounded-2xl border border-si-teal/30 bg-si-teal/5 text-center">
-        <p className="text-si-white font-semibold text-lg mb-2">Thanks, we have it.</p>
-        <p className="text-si-white-muted text-sm leading-relaxed">
-          Your message is on its way. We will come back to you within one
-          business day.
-        </p>
+      <div className={styles.success} role="status">
+        <Check aria-hidden="true" size={32} />
+        <h2 id="cf-success" ref={confirmation} tabIndex={-1}>Thanks for getting in touch.</h2>
+        <p>We’ve received your enquiry. We’ll reply within one business day.</p>
+        <Link href="/">Back to home <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="cf-name" className="block text-si-white-muted text-sm mb-1.5">
-            Name
-          </label>
-          <input
-            id="cf-name"
-            maxLength={120}
-            type="text"
-            required
-            autoComplete="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            className={inputClass}
-            placeholder="Your name"
-          />
+    <form method="post" onSubmit={handleSubmit} onChange={markStarted} className={styles.form}>
+      <h2>Send an enquiry</h2>
+      <fieldset disabled={status === 'sending'} className={styles.fields}>
+        <div className={styles.row}>
+          <div>
+            <label htmlFor="cf-name">Name</label>
+            <input id="cf-name" name="name" maxLength={120} type="text" required autoComplete="name" />
+          </div>
+          <div>
+            <label htmlFor="cf-email">Email</label>
+            <input
+              id="cf-email" name="email" type="email" required maxLength={200}
+              autoComplete="email" pattern=".+@.+[.].+" title="Use an email address such as name@example.com.au"
+            />
+          </div>
         </div>
-        <div>
-          <label htmlFor="cf-email" className="block text-si-white-muted text-sm mb-1.5">
-            Email
-          </label>
-          <input
-            id="cf-email"
-            maxLength={200}
-            type="email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className={inputClass}
-            placeholder="you@business.com.au"
-          />
+
+        <div className={styles.row}>
+          <div>
+            <label htmlFor="cf-organisation">Organisation <span>(optional)</span></label>
+            <input id="cf-organisation" name="organisation" type="text" maxLength={200} autoComplete="organization" />
+          </div>
+          <div>
+            <label htmlFor="cf-phone">Phone <span>(optional)</span></label>
+            <input id="cf-phone" name="phone" type="tel" maxLength={60} autoComplete="tel" />
+          </div>
         </div>
-      </div>
 
-      <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="cf-organisation" className="block text-si-white-muted text-sm mb-1.5">
-            Organisation <span className="text-si-white-dim">(optional)</span>
-          </label>
-          <input
-            id="cf-organisation"
-            maxLength={200}
-            type="text"
-            autoComplete="organization"
-            value={organisation}
-            onChange={(e) => setOrganisation(e.target.value)}
-            className={inputClass}
-            placeholder="Business or practice name"
-          />
+          <label htmlFor="cf-topic">What would you like to discuss?</label>
+          <Suspense fallback={<TopicSelect />}>
+            <TopicFromURL />
+          </Suspense>
         </div>
+
         <div>
-          <label htmlFor="cf-phone" className="block text-si-white-muted text-sm mb-1.5">
-            Phone <span className="text-si-white-dim">(optional)</span>
-          </label>
-          <input
-            id="cf-phone"
-            maxLength={60}
-            type="tel"
-            autoComplete="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            className={inputClass}
-            placeholder="04xx xxx xxx"
+          <label htmlFor="cf-message">Message</label>
+          <textarea
+            id="cf-message" name="message" maxLength={maxMessageLength} required rows={4}
+            aria-describedby="cf-privacy cf-count"
+            onChange={(event) => setLength(event.currentTarget.value.length)}
+            placeholder="A sentence or two about the task you have in mind"
           />
+          <span id="cf-count" className={styles.counter}>
+            {length > maxMessageLength - 200 && (maxMessageLength - length) + ' characters remaining'}
+          </span>
         </div>
-      </div>
 
-      <div>
-        <label htmlFor="cf-message" className="block text-si-white-muted text-sm mb-1.5">
-          Message
-        </label>
-        <textarea
-          id="cf-message"
-          maxLength={4000}
-          required
-          rows={5}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          className={inputClass}
-          placeholder="A line or two about your business and what you are after"
-        />
-      </div>
+        <div hidden aria-hidden="true">
+          <label htmlFor="cf-website">Website</label>
+          <input id="cf-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
 
-      {/* Honeypot, hidden from real visitors, bots tend to fill it */}
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor="cf-website">Website</label>
-        <input
-          id="cf-website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={website}
-          onChange={(e) => setWebsite(e.target.value)}
-        />
-      </div>
-
-      {status === 'error' && feedback && (
-        <p className="text-si-error text-sm" role="alert">
-          {feedback}
+        <p id="cf-privacy" className={styles.privacy}>
+          <LockKeyhole aria-hidden="true" size={16} />
+          <span>
+            Please leave out confidential or sensitive information. We’ll use your details to respond
+            to your enquiry. <Link href="/privacy" target="_blank" rel="noopener">Privacy notice<span className="sr-only"> (opens in a new tab)</span></Link>
+          </span>
         </p>
-      )}
-
-      <button
-        type="submit"
-        disabled={status === 'sending'}
-        className="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
-      >
-        {status === 'sending' ? 'Sending...' : 'Send message'}
-      </button>
+        {status === 'error' && (
+          <div className={styles.error} role="alert">
+            {feedback}{' '}
+            <a href="mailto:jt@synergisticinteraction.com.au">Email Josh</a>
+          </div>
+        )}
+        <button type="submit" className={styles.send} disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send message'}
+          <ArrowRight aria-hidden="true" size={18} />
+        </button>
+      </fieldset>
+      <noscript>Please call or email Josh directly if JavaScript is disabled.</noscript>
     </form>
   );
 }

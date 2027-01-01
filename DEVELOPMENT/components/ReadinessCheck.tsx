@@ -1,205 +1,270 @@
-// AI Readiness self-check. The one genuinely interactive piece on the site.
-// Runs entirely in the browser, nothing is sent or stored. Respects reduced
-// motion via the shared hook for the result reveal.
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { useReducedMotion } from '@/components/motion/useReducedMotion';
+import { track } from '@vercel/analytics';
+import { ArrowRight, Check, Copy, LockKeyhole, RotateCcw } from 'lucide-react';
+import styles from './Readiness.module.css';
 
-interface Option {
-  label: string;
-  score: number;
-}
-
-interface Question {
-  q: string;
-  options: Option[];
-}
+type Score = 1 | 2 | 3;
+type Answer = { label: string; score: Score };
+type Question = { title: string; options: Answer[] };
 
 const questions: Question[] = [
   {
-    q: 'Where is your business with AI right now?',
+    title: 'How does your team use AI today?',
     options: [
-      { label: 'We have not really started', score: 1 },
-      { label: 'A few people experiment on their own', score: 2 },
-      { label: 'We have tools, but they are used unevenly', score: 2 },
-      { label: 'AI is part of how some of our work gets done', score: 3 },
+      { label: 'We haven’t started yet', score: 1 },
+      { label: 'A few people try it on their own', score: 2 },
+      { label: 'We have tools, but use varies across the team', score: 2 },
+      { label: 'AI is part of our regular work', score: 3 },
     ],
   },
   {
-    q: 'How well have you identified suitable AI use cases in your business?',
+    title: 'Have you picked the tasks where AI could help?',
     options: [
-      { label: 'Not yet identified', score: 1 },
-      { label: 'Some opportunities identified', score: 2 },
-      { label: 'Prioritised use cases with agreed objectives', score: 3 },
+      { label: 'We’re still looking for ideas', score: 1 },
+      { label: 'We have a few tasks in mind', score: 2 },
+      { label: 'We’ve agreed on priorities and how to measure success', score: 3 },
     ],
   },
   {
-    q: 'Is anyone reviewing and approving AI output before it is used?',
+    title: 'Who checks AI-generated work before it’s used?',
     options: [
-      { label: 'We are not really using it yet', score: 1 },
-      { label: 'Not in any consistent way', score: 1 },
-      { label: 'Sometimes, it depends on the person', score: 2 },
-      { label: 'Yes, important work is always checked', score: 3 },
+      { label: 'We haven’t used it for work yet', score: 1 },
+      { label: 'Nobody is responsible for checking it', score: 1 },
+      { label: 'It depends on who does the task', score: 2 },
+      { label: 'A person always checks important work', score: 3 },
     ],
   },
   {
-    q: 'Do your people know which tool to use, and how to use it well?',
+    title: 'Do people know which tools to use and how to use them?',
     options: [
-      { label: 'No real guidance', score: 1 },
-      { label: 'A few have worked it out themselves', score: 2 },
-      { label: 'Most have a clear idea', score: 3 },
+      { label: 'We haven’t given any guidance', score: 1 },
+      { label: 'A few people have worked it out themselves', score: 2 },
+      { label: 'Most people know what to use for their role', score: 3 },
     ],
   },
   {
-    q: 'Have you set any rules for where business or client data can go?',
+    title: 'Are there rules for using business or customer information with AI?',
     options: [
-      { label: 'No', score: 1 },
-      { label: 'Informally', score: 2 },
-      { label: 'Yes, clear rules', score: 3 },
+      { label: 'We haven’t set any rules', score: 1 },
+      { label: 'We’ve talked about it informally', score: 2 },
+      { label: 'Everyone has clear instructions', score: 3 },
     ],
   },
   {
-    q: 'What is your biggest blocker right now?',
+    title: 'What would you most like to do next?',
     options: [
-      { label: 'We do not know where to start', score: 1 },
-      { label: 'We have tools but no real adoption', score: 2 },
-      { label: 'We are going well and want to scale it properly', score: 3 },
+      { label: 'Find a good first task', score: 1 },
+      { label: 'Help more of the team use our tools well', score: 2 },
+      { label: 'Extend what’s working to other teams or tasks', score: 3 },
     ],
   },
 ];
 
-interface Tier {
-  min: number;
-  max: number;
-  heading: string;
-  body: string;
+function blankAnswers(): (number | null)[] {
+  return questions.map(() => null);
 }
 
-const tiers: Tier[] = [
-  {
-    min: 6,
-    max: 9,
-    heading: 'Early days',
-    body: 'You are near the start, and that is a perfectly good place to be. The risk at this stage is not moving too slowly, it is moving badly, paying for tools nobody adopts or using AI on work without the right checks. The smartest first step is a clear, honest look at where AI would actually help your business, before you buy or build anything. That is exactly what the AI Readiness Assessment gives you, a plain roadmap and a sensible first move, with no jargon and no lock-in.',
-  },
-  {
-    min: 10,
-    max: 14,
-    heading: 'Started, but not joined up',
-    body: 'You are underway, with some tools and some use, but it is not yet joined up, and that is where most businesses get stuck. The gain from here rarely comes from buying more. It comes from configuring what you have around how you actually work, putting checks in place, and getting your people genuinely confident. The AI Readiness Assessment maps where you are, finds the gaps holding you back, and hands you a clear plan to turn patchy use into real results.',
-  },
-  {
-    min: 15,
-    max: 18,
-    heading: 'Ready to scale',
-    body: 'You are further along than most, with real use and some discipline already in place. The opportunity now is to scale it properly, bespoke systems that hold your standard across the team, the right tool for each job, and governance built in so it stays safe as it grows. The AI Readiness Assessment is the quickest way to map where the next and biggest gains are, and to build only what earns its place.',
-  },
-];
+// Preserve the six-question score bands. Data handling and human review
+// take priority even if the other answers would suggest expanding use.
+function makePlan(answers: (number | null)[]) {
+  const scores = questions.map((question, index) => question.options[answers[index]!]!.score);
+  const total = scores.reduce<number>((sum, score) => sum + score, 0);
+  const needsReview = scores[2] !== 3;
+  const needsDataRules = scores[4] !== 3;
+  const needsControls = needsReview || needsDataRules;
 
-export default function ReadinessCheck() {
-  const reduced = useReducedMotion();
-  const [selected, setSelected] = useState<(number | null)[]>(Array(questions.length).fill(null));
-  const [showResult, setShowResult] = useState(false);
+  const stage = total <= 9
+    ? {
+        heading: 'Early days',
+        summary: 'A small trial will help you see where AI is worth the effort. Start with a familiar task and a fictional example.',
+      }
+    : total <= 14
+      ? {
+          heading: 'Build a consistent approach',
+          summary: 'A shared way of doing one common task will give people a useful example to follow and make the results easier to compare.',
+        }
+      : needsControls
+        ? {
+            heading: 'Strengthen your controls before scaling',
+            summary: 'Your team has a base to build on. Take a moment to agree how people handle information and check the work before extending AI to more tasks.',
+          }
+        : {
+            heading: 'Ready to scale',
+            summary: 'You have some useful habits in place. Test a proven approach with one more team and check whether it works as well for them.',
+          };
 
-  const allAnswered = selected.every((value) => value !== null);
-  const total = selected.reduce<number>(
-    (sum, optionIndex, questionIndex) =>
-      sum + (optionIndex === null ? 0 : questions[questionIndex]!.options[optionIndex]!.score),
-    0,
+  const steps: string[] = [];
+  if (needsDataRules) {
+    steps.push('Write down which tools your team can use and what information must stay out of them. Use fictional examples until those rules are clear.');
+  }
+  if (needsReview) {
+    steps.push('Choose who will check the work. Ask them to compare names, dates, figures and commitments with the original source before anyone relies on it.');
+  }
+  if (scores[1] !== 3 || scores[5] === 1 || scores[0] === 1) {
+    steps.push('Pick one routine task, such as drafting a reply to a delivery enquiry. Time how long it takes today, including the final check.');
+  }
+  if (scores[3] !== 3 || scores[5] === 2 || scores[0] === 2) {
+    steps.push('Run a short practice session using the same sample task. Save the best instructions and a checked example where everyone can find them.');
+  }
+  steps.push(
+    'Ask a colleague to repeat the task using the agreed instructions. Record any details they needed to clarify or correct.',
+    'Compare the total time and corrections with your current process. Include review time and the cost of any additional tools.',
+    'Decide what to keep, change or stop. Give one person responsibility for updating the instructions as the work changes.',
   );
-  const governanceGap = [2, 4].some(i => selected[i] !== null && questions[i]!.options[selected[i]!]!.score < 3);
-  const tier = tiers.find((t) => total >= t.min && total <= t.max) ?? tiers[0]!;
+  return { ...stage, steps: steps.slice(0, 3) };
+}
 
-  function choose(questionIndex: number, optionIndex: number) {
-    setSelected((previous) => {
-      const next = [...previous];
-      next[questionIndex] = optionIndex;
-      return next;
-    });
-  }
+function Result({ answers, onReset }: { answers: (number | null)[]; onReset: () => void }) {
+  const { heading, summary, steps } = makePlan(answers);
+  const [copied, setCopied] = useState<'idle' | 'done' | 'error'>('idle');
+  const title = useRef<HTMLHeadingElement>(null);
 
-  function reset() {
-    setSelected(Array(questions.length).fill(null));
-    setShowResult(false);
-  }
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true });
+    title.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, []);
 
-  if (showResult) {
-    return (
-      <div className={reduced ? '' : 'animate-fade-in'}>
-        <div className="p-8 sm:p-10 rounded-2xl border border-si-teal/30 bg-si-teal/5">
-          <p className="text-si-teal text-xs font-semibold tracking-widest uppercase mb-3">
-            Your result
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">{governanceGap && tier.heading === 'Ready to scale' ? 'Strengthen your controls before scaling' : tier.heading}</h2>
-          <p className="text-si-white-muted leading-relaxed mb-8">{tier.body}</p>
-          {governanceGap && <p className="text-si-white-muted text-sm mb-6">Before expanding AI use, agree clear information-handling rules and consistent human review of important outputs.</p>}
-          <p className="text-si-white-muted text-xs mb-6">This self-check is indicative only, not a security, privacy or compliance assessment.</p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
-            >
-              Discuss your next steps
-            </Link>
-            <button
-              type="button"
-              onClick={reset}
-              className="inline-flex items-center justify-center px-7 py-4 border border-white/20 text-si-white rounded-xl hover:border-si-teal hover:text-si-teal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal"
-            >
-              Start again
-            </button>
-          </div>
-        </div>
-      </div>
-    );
+  async function copyPlan() {
+    const list = steps.map((step, index) => (index + 1) + '. ' + step).join('\n');
+    try {
+      await navigator.clipboard.writeText([heading, summary, list].join('\n\n'));
+      setCopied('done');
+    } catch {
+      setCopied('error');
+    }
   }
 
   return (
-    <div>
-      <div className="space-y-8">
-        {questions.map((question, questionIndex) => (
-          <fieldset key={question.q} className="border-0 p-0 m-0">
-            <legend className="text-si-white font-semibold mb-3">
-              {questionIndex + 1}. {question.q}
-            </legend>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {question.options.map((option, optionIndex) => {
-                const isSelected = selected[questionIndex] === optionIndex;
-                return (
-                  <button
-                    key={option.label}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => choose(questionIndex, optionIndex)}
-                    className={`text-left px-4 py-3 rounded-xl border text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal ${
-                      isSelected
-                        ? 'border-si-teal bg-si-teal/10 text-si-white'
-                        : 'border-white/10 bg-white/5 text-si-white-muted hover:border-si-teal/40 hover:text-si-white'
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-        ))}
-      </div>
-
-      <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
-        <button
-          type="button"
-          onClick={() => setShowResult(true)}
-          disabled={!allAnswered}
-          className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl transition-colors hover:bg-si-teal-light disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
-        >
-          See my result
+    <section aria-labelledby="readiness-result" className={styles.result}>
+      <p className={styles.eyebrow}>Your result</p>
+      <h2 id="readiness-result" ref={title} tabIndex={-1}>{heading}</h2>
+      <p className={styles.summary}>{summary}</p>
+      <h3>Three steps to try</h3>
+      <ol className={styles.steps}>
+        {steps.map((step) => <li key={step}>{step}</li>)}
+      </ol>
+      <button type="button" onClick={copyPlan} className={styles.secondary}>
+        {copied === 'done' ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
+        <span role="status">{copied === 'done' ? 'Plan copied' : 'Copy my plan'}</span>
+      </button>
+      {copied === 'error' && <p role="alert" className={styles.note}>Please select the steps above and copy them manually.</p>}
+      <p className={styles.note}>
+        This is a starting point only. A formal security, privacy or compliance review requires separate assessment.
+        The enquiry form won’t include your answers or result.
+      </p>
+      <div className={styles.actions}>
+        <Link href="/contact?topic=readiness" className={styles.primary}>
+          Discuss your next steps <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+        <button type="button" onClick={onReset} className={styles.secondary}>
+          <RotateCcw size={17} aria-hidden="true" /> Start again
         </button>
-        {!allAnswered && (
-          <p className="text-si-white-muted text-sm">Answer all six questions to see your result.</p>
-        )}
+      </div>
+    </section>
+  );
+}
+
+export default function ReadinessCheck() {
+  const [answers, setAnswers] = useState(blankAnswers);
+  const [complete, setComplete] = useState(false);
+  const firstQuestion = useRef<HTMLLegendElement>(null);
+  const resetting = useRef(false);
+  const answered = answers.filter((choice) => choice !== null).length;
+  const ready = answered === questions.length;
+
+  useEffect(() => {
+    if (resetting.current && !complete) {
+      resetting.current = false;
+      firstQuestion.current?.focus({ preventScroll: true });
+      firstQuestion.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [complete]);
+
+  function reset() {
+    resetting.current = true;
+    setAnswers(blankAnswers());
+    setComplete(false);
+  }
+
+  function finish(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!ready) return;
+    setComplete(true);
+    track('readiness_complete');
+  }
+
+  return (
+    <div className={styles.page}>
+      <div className={styles.layout}>
+        <div className={styles.intro}>
+          <p className={styles.eyebrow}>AI readiness check</p>
+          <h1 className={styles.title}>Is your team <em>ready for AI?</em></h1>
+          <p className={styles.lead}>
+            Take two minutes to answer six questions. You’ll get three practical
+            steps to try with your team.
+          </p>
+          <div className={styles.progress}>
+            <p role="status">{complete ? 'Check complete' : answered + ' of ' + questions.length + ' answered'}</p>
+            <div aria-hidden="true">
+              {questions.map(({ title }, index) => (
+                <span key={title} data-done={index < answered} />
+              ))}
+            </div>
+          </div>
+          <p className={styles.privacy}>
+            <LockKeyhole size={17} aria-hidden="true" />
+            <span>
+              Your answers and result stay in this browser. We count completed
+              checks without collecting your responses. <Link href="/privacy" target="_blank" rel="noopener">Privacy notice<span className="sr-only"> (opens in a new tab)</span></Link>
+            </span>
+          </p>
+        </div>
+
+        <div className={styles.panel}>
+          {complete ? <Result answers={answers} onReset={reset} /> : (
+            <form onSubmit={finish} method="post">
+              {questions.map((question, index) => (
+                <fieldset className={styles.group} key={question.title}>
+                  <legend
+                    id={'readiness-q' + (index + 1)}
+                    ref={index === 0 ? firstQuestion : null}
+                    tabIndex={-1}
+                  >
+                    <span className={styles.number}>0{index + 1}</span>
+                    <span>{question.title}</span>
+                  </legend>
+                  <div className={styles.answers}>
+                    {question.options.map(({ label }, choice) => (
+                      <label key={label} data-selected={answers[index] === choice}>
+                        <input
+                          type="radio"
+                          name={'q' + (index + 1)}
+                          value={choice}
+                          required
+                          checked={answers[index] === choice}
+                          onChange={() => setAnswers((previous) =>
+                            previous.map((answer, i) => i === index ? choice : answer)
+                          )}
+                        />
+                        <span>{label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+              <div className={styles.submit}>
+                <button type="submit" disabled={!ready} className={styles.primary}>
+                  See my result <ArrowRight size={18} aria-hidden="true" />
+                </button>
+                {!ready && <p>{questions.length - answered} {answered === questions.length - 1 ? 'question' : 'questions'} left</p>}
+              </div>
+              <noscript>Please enable JavaScript to complete the self-check.</noscript>
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -1,9 +1,6 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  experimental: {
-    // serverActions are enabled by default in Next.js 15
-  },
 
   async headers() {
     return [
@@ -17,7 +14,6 @@ const nextConfig: NextConfig = {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=()',
           },
-          // CSP removed, it was blocking Tailwind inline styles and canvas
         ],
       },
     ];
@@ -51,8 +47,6 @@ const nextConfig: NextConfig = {
   // Compression
   compress: true,
 
-  // Output, default (Vercel handles this)
-  // output: 'standalone', // Uncomment for Docker deployment
 };
 
 export default nextConfig;

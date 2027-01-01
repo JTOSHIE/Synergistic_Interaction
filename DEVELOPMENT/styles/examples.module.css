@@ -1,0 +1,52 @@
+.page {padding-block:70px 74px}
+.intro,.cta {display:flex;align-items:center;justify-content:space-between;gap:24px}
+.intro>p,.cta p {max-width:440px;font-size:17px;line-height:1.6;color:#37525b;letter-spacing:-.015em}
+.kicker,.choices span {font:500 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:#075e59}
+.page h1{font-size:clamp(41px,5vw,70px);margin-top:22px;font-weight:630;line-height:1.08;letter-spacing:-.055em}
+.page em{font:italic 400 1.09em/1.05 var(--editorial);color:#075e59}
+.choices {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-block:44px 24px}
+.choices a {display:flex;gap:12px;align-items:center;justify-content:center;border-radius:10px;border:1px solid #baccc2;font-size:15px;letter-spacing:-.02em;font-weight:550;padding:16px 4px}
+.choices a:hover {background:#dcefe5}
+.choices [aria-current],.choices [aria-current]:hover {background:#075e59;color:white;border-color:#075e59}
+.choices [aria-current] span {color:#9dedd2}
+.exercise {background:#e3f1e8;padding:clamp(26px,3.5vw,55px);border-radius:24px}
+.page h2{font-size:clamp(27px,2.6vw,37px);font-weight:570;line-height:1.18;letter-spacing:-.045em}
+.pieces{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-block:30px}
+.pieces>div {background:#fff;border:1px solid #c6dbcf;border-radius:15px;box-shadow:0 4px 1px 0 #1439320a;padding:28px}
+.pieces p:first-child{border-bottom:1px solid #c9d9d1;padding-bottom:14px}
+.pieces p:last-child {font-size:clamp(18px,1.5vw,22px);line-height:1.55;letter-spacing:-.022em;margin-top:18px}
+.pieces>div:last-child {background:#0c2931;color:#fff;border-color:#0c2931}
+.pieces>div:last-child .kicker {color:#ffe299;border-color:#45676f}
+.exercise>button{scroll-margin-bottom:20px}
+.review {display:grid;grid-template-columns:1fr 3fr;gap:0 4%;margin:28px 0 16px}
+.review h3,.review p {padding-block:22px;border-top:1px solid #b4cec0}
+.review h3 {font-weight:640;color:#075e59;line-height:1.65}
+.review p,.prompt p {font-size:17px;line-height:1.6}
+.prompt {padding:30px;border-radius:16px;background:white}
+.prompt h3{font-size:23px;font-weight:620;letter-spacing:-.03em;margin-bottom:12px;line-height:1.28}
+.prompt button{display:flex;align-items:center;gap:10px;color:#075e59;padding:12px 0;margin-block:8px;font-weight:600}
+.prompt button:hover {text-decoration:underline;text-underline-offset:4px}
+.prompt small{font-size:14px;color:#486067;display:block}
+.cta{margin-top:56px}.cta p{margin-top:9px;max-width:640px}.cta a{flex:none}
+@media(max-width:980px){
+  .intro,.cta{flex-direction:column;align-items:flex-start;gap:16px}.intro>p{max-width:560px}
+  .choices{grid-template-columns:repeat(3,1fr);margin-top:28px}.pieces{gap:14px}.pieces>div{padding:20px}
+}
+@media(max-width:720px){
+  .page{padding-block:43px 56px}.page h1{margin-top:15px}.intro>p,.cta p,.prompt p,.review p{font-size:16px}
+  .pieces,.review{grid-template-columns:1fr}.exercise{padding:25px 5%;border-radius:18px}
+  .pieces{margin-block:22px}.pieces p:first-child{padding-bottom:10px}.pieces p:last-child{margin-top:10px;font-size:17px}
+  .kicker{font-size:10.5px}.choices{gap:6px}.choices a{font-size:14px;gap:6px;padding:12px 2px}
+  .choices span{display:none}.review h3{padding:17px 0 6px}.review p{border:0;padding:0 0 17px}
+  .prompt{padding:20px}.cta{margin-top:42px}
+}
+@media(max-width:370px){.choices{grid-template-columns:1fr 1fr}}
+.decision{margin:0 0 24px;min-width:0}
+.decision legend{font-size:18px;font-weight:620;letter-spacing:-.024em;margin-bottom:13px}
+.decision div{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+.decision label{display:flex;align-items:center;gap:11px;border:1px solid #9cb6ab;background:#f8fcf9;border-radius:10px;padding:13px 18px;font-size:15px;cursor:pointer;line-height:1.4}
+.decision label:has(:checked){border-color:#075e59;box-shadow:inset 0 0 0 1px #075e59;background:#fff}
+.decision label:hover{border-color:#075e59}
+.decision input{width:18px;height:18px;flex:none;accent-color:#075e59}
+.decision p:not(:empty){margin-top:12px;color:#07524f;font-size:15px}
+@media(max-width:720px){.decision label{width:100%;font-size:15px;padding:12px}.decision div{gap:9px}}

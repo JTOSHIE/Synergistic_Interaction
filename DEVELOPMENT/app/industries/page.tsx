@@ -1,161 +1,85 @@
-// Target path in repo: app/industries/page.tsx
-// Synergistic Interaction, Industries (AI-led repositioning)
-// Server component. Uses the existing design tokens: si-bg, si-teal, si-teal-light, si-white, si-white-muted, si-gradient.
-// Interactivity is isolated in the small client components under components/motion.
+import { Close, Go, Intro, More } from '@/components/Practice';
+import { pageMeta } from '@/lib/site';
+import s from '@/styles/practices.module.css';
 
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Store, Calculator, HardHat, Factory, Landmark, Stethoscope, Scale } from 'lucide-react';
-import Reveal from '@/components/motion/Reveal';
+export const metadata = pageMeta(
+  '/industries', 'AI examples by industry',
+  'Find a practical first AI exercise for retail, trades, professional services, manufacturing, community organisations and more. See who checks the work.',
+);
 
-export const metadata: Metadata = {
-  title: 'Industries',
-  description:
-    'Practical AI adoption across retail and wholesale, accounting, trades, manufacturing, government and not-for-profit, health, and law. The same discipline, shaped to your sector.',
-  alternates: { canonical: '/industries' },
-};
-
-const sectors = [
+const examples = [
   {
-    name: 'Retail, wholesale and category management',
-    flagship: true,
-    body: 'Where it began. Twenty-five years of category management across some of the largest retail networks in Australia, New Zealand, the USA and the UK is the origin of the discipline we now bring to AI. For retailers and wholesalers that means faster range planning, supplier negotiation preparation, performance and variance analysis, and marketing and brief development, with the aim of improving efficiency and consistency.',
-    Icon: Store,
+    sector: 'Retail and wholesale', task: 'Prepare for a supplier price change',
+    body: 'Compare two sample price lists by product code. Separate changed prices from new lines, discontinued items and differences in pack size.',
+    review: 'The buyer checks unit conversions, dates and trading terms before updating the product system.',
+    action: { href: '/category-management', label: 'Explore category management' },
   },
   {
-    name: 'Accounting and bookkeeping',
-    body: 'Document-heavy, deadline-driven work where AI earns its place quickly. Drafting and formatting client deliverables, extracting and reconciling figures from statements, summarising legislation in plain English, and handling routine client correspondence, with a qualified person reviewing and signing off everything that goes out.',
-    Icon: Calculator,
+    sector: 'Builders and trades', task: 'Draft a quote from site notes',
+    body: 'Turn sample measurements, product choices and customer requests into a scope of work. Collect missing dimensions and unconfirmed materials in a separate list.',
+    review: 'The estimator verifies quantities, labour, exclusions and price before the customer sees a quote.',
+    action: { href: '/examples?task=quote', label: 'Explore quoting' },
   },
   {
-    name: 'Builders and trades',
-    body: 'The paperwork that eats into billable time. Tender and quote drafting, contract and project documentation, variation and claims paperwork, and site reporting, produced quickly and consistently so the team can stay on the tools.',
-    Icon: HardHat,
+    sector: 'Accounting and bookkeeping', task: 'Prepare a month-end request',
+    body: 'Compare a fictional document register with a checklist of expected items. Draft a short request that names only the outstanding records and periods.',
+    review: 'The account manager checks the latest receipts and client file before approving the message.',
+    action: { href: '/examples?task=inbox', label: 'Explore inbox management' },
   },
   {
-    name: 'Manufacturing and supply chain',
-    body: 'Supplier and quality documentation, regulatory and compliance reporting, technical writing, and performance analysis, brought together and produced to a consistent standard. A natural neighbour to the retail and wholesale work we know well.',
-    Icon: Factory,
+    sector: 'Manufacturing and logistics', task: 'Prepare a shift handover',
+    body: 'Group sample shift notes by work order. Flag delayed deliveries, unresolved maintenance items and changes to planned production.',
+    review: 'The supervisor confirms each issue against the production record and keeps operational decisions with the responsible staff.',
+    action: { href: '/examples?task=meeting', label: 'Explore action lists' },
   },
   {
-    name: 'Government and not-for-profit',
-    body: 'Submission and grant writing, stakeholder communication, report production and policy synthesis, with the transparency and oversight these organisations are held to built in from the start.',
-    Icon: Landmark,
+    sector: 'Professional and legal services', task: 'Compare versions of a document',
+    body: 'Use fictional terms to identify edited wording, dates and obligations. Ask for a source reference beside each proposed change and a separate list of uncertainties.',
+    review: 'The responsible professional checks both originals and decides the significance of each change before any advice is given.',
+    action: { href: '/examples?task=review', label: 'Explore document review' },
   },
   {
-    name: 'Medical and allied health',
-    body: 'Potential applications include non-clinical administration, approved communication templates, documentation workflows and research synthesis. Clinical or patient information requires separately agreed privacy and professional controls.',
-    Icon: Stethoscope,
+    sector: 'Health and allied health', task: 'Update reception information',
+    body: 'Use public opening hours and practice information to draft a plain English reception guide for new staff. Keep patient details and clinical advice outside the exercise.',
+    review: 'The practice manager checks contact details, opening times and the escalation process against approved material.',
+    action: { href: '/training', label: 'Explore role-based training' },
   },
   {
-    name: 'Law firms and practices',
-    body: 'Potential applications include drafting support, document organisation and research, subject to professional obligations and appropriate approval. Document creation and drafting support, research and verification, and evidence and document review and cataloguing, all under the build, review and approve discipline, where AI produces and the qualified practitioner edits, corrects and signs off. The judgement, and the accountability, stay with the practitioner.',
-    Icon: Scale,
+    sector: 'Government and community organisations', task: 'Organise a grant application',
+    body: 'Turn published funding criteria into a checklist of evidence, attachments, due dates and responsible staff. Mark any requirement that needs clarification.',
+    review: 'The project lead checks the latest guidelines and confirms every submission requirement with the authorised signatory.',
+    action: { href: '/examples?task=schedule', label: 'Explore scheduling' },
   },
 ];
 
-const hoverClass =
-  'transition duration-300 hover:border-si-teal/40 hover:shadow-[0_14px_40px_-18px_rgba(0,201,167,0.45)] motion-safe:hover:-translate-y-1';
-
-export default function IndustriesPage() {
+export default function Industries() {
   return (
-    <main>
-      {/* Hero */}
-      <section className="relative pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 bg-si-gradient" aria-hidden="true" />
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            background:
-              'radial-gradient(ellipse at 50% 20%, rgba(0,201,167,0.15) 0%, transparent 60%)',
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-si-teal/10 border border-si-teal/20 text-si-teal text-xs font-medium mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-si-teal" />
-            Industries
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-si-white mb-6 leading-tight">
-            The same discipline, shaped to your sector
-          </h1>
-          <p className="text-lg text-si-white-muted leading-relaxed">
-            AI can support many different industries. We tailor the tools, training and workflows to the needs, responsibilities and information-handling requirements of your organisation.
-          </p>
-        </div>
-      </section>
+    <div className={s.page}>
+      <Intro scene="industries" tag="Industries" title="What does AI look like" accent="in your business?"
+        action={{ href: '#sectors', label: 'Find a starting task' }}>
+        A buyer checks a pack size. An estimator checks a measurement. The details that matter in your industry shape the way we set up and teach each task.
+      </Intro>
 
-      {/* Sectors */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto space-y-5">
-          {sectors.map((s, i) => (
-            <Reveal key={s.name} delay={i * 60}>
-              <div
-                className={
-                  s.flagship
-                    ? `p-7 sm:p-8 rounded-2xl border border-si-teal/30 bg-si-teal/5 ${hoverClass}`
-                    : `p-7 sm:p-8 rounded-2xl border border-white/10 bg-white/5 ${hoverClass}`
-                }
-              >
-                {s.flagship && (
-                  <span className="text-si-teal text-xs font-semibold tracking-widest uppercase">
-                    Where it began
-                  </span>
-                )}
-                <div className={`flex items-center gap-3 mb-3 ${s.flagship ? 'mt-2' : ''}`}>
-                  <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-si-teal/10 border border-si-teal/20 text-si-teal shrink-0">
-                    <s.Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                  </div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-si-white">{s.name}</h2>
-                </div>
-                <p className="text-si-white-muted leading-relaxed">{s.body}</p>
-                {s.flagship && (
-                  <Link
-                    href="/category-management"
-                    className="inline-flex items-center gap-1 mt-4 text-si-teal text-sm font-medium hover:text-si-teal-light transition-colors"
-                  >
-                    Explore the category management practice <span aria-hidden="true">&rarr;</span>
-                  </Link>
-                )}
-              </div>
-            </Reveal>
+      <section className={s.split} id="sectors">
+        <div>
+          <span className={s.tag}>Sample exercises</span>
+          <h2>Choose an industry</h2>
+          <p>See a first exercise for each industry and who would check the result. You can try these ideas with fictional records before using any business information.</p>
+          <Go href="/examples" label="Try interactive examples"/>
+        </div>
+        <div>
+          {examples.map(({ sector, task, body, review, action }, i) => (
+            <More key={sector} title={sector} summary={task} open={!i}>
+              <p>{body}</p>
+              <p><strong>Review</strong> {review}</p>
+              <Go {...action}/>
+            </More>
           ))}
         </div>
       </section>
-
-      {/* Cross alignment */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-3xl mx-auto text-center">
-          <Reveal>
-            <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">
-              One method, every sector
-            </h2>
-            <p className="text-si-white-muted leading-relaxed">
-              Our capabilities span workforce training, knowledge systems, document production, research and workflow improvement. We adapt the method to your sector, with appropriate human oversight.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-2xl mx-auto text-center">
-          <Reveal>
-            <h2 className="text-3xl font-bold text-si-white mb-5">
-              Not sure where AI fits your sector?
-            </h2>
-            <p className="text-si-white-muted leading-relaxed mb-10">
-              We can discuss a practical workshop, a readiness assessment or a workflow tailored to your sector.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
-            >
-              Discuss your requirements
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-    </main>
+      <Close title="Work in a different field?" href="/contact?topic=general" label="Describe your work">
+        Tell us about one task that takes longer than it should. We can design an exercise around the way your team works.
+      </Close>
+    </div>
   );
 }

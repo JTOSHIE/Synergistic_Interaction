@@ -1,312 +1,66 @@
-// Target path in repo: app/approach/page.tsx
-// Synergistic Interaction, Approach (AI-led repositioning)
-// Server component. Uses the existing design tokens: si-bg, si-teal, si-teal-light, si-white, si-white-muted, si-gradient.
-// Interactivity is isolated in the small client components under components/motion.
-
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Compass, PenLine, Hammer, Check, RefreshCw } from 'lucide-react';
-import Reveal from '@/components/motion/Reveal';
-import FlowDiagram from '@/components/motion/FlowDiagram';
 import JsonLd from '@/components/JsonLd';
+import { Close, Go, Intro, More, Steps } from '@/components/Practice';
+import { pageMeta } from '@/lib/site';
+import s from '@/styles/practices.module.css';
 
-export const metadata: Metadata = {
-  title: 'Approach',
-  description:
-    'How we get AI working responsibly in your business. A simple repeatable method, the right tools for your setup and budget, and a build-review-approve discipline that keeps your people and your judgement in charge.',
-  alternates: { canonical: '/approach' },
-};
+export const metadata = pageMeta(
+  '/approach', 'How we introduce AI at work',
+  'Learn how we select a task, test an AI workflow, protect information and measure results with the people who do the work.',
+);
 
-const steps = [
-  {
-    number: '01',
-    title: 'Understand the business',
-    body: 'We sit with your business and learn the actual work. Not the org chart, the real day to day. What your people do, what slows them down, and where the time goes.',
-    Icon: Compass,
-  },
-  {
-    number: '02',
-    title: 'Identify and prioritise opportunities',
-    body: 'We agree priorities, risks, success measures and business-specific instructions before selecting the right tools and workflows.',
-    Icon: PenLine,
-  },
-  {
-    number: '03',
-    title: 'Configure and implement',
-    body: 'We build the workflows, templates and tools, and test them against your real work rather than a demo.',
-    Icon: Hammer,
-  },
-  {
-    number: '04',
-    title: 'Enable the workforce',
-    body: 'We train your people using practical examples, establish review and approval checkpoints, and help teams develop confidence with their new workflows.',
-    Icon: Check,
-  },
-  {
-    number: '05',
-    title: 'Measure, improve and scale',
-    body: 'We review adoption, turnaround, quality and feedback against agreed measures, then refine or expand the workflows that demonstrate value.',
-    Icon: RefreshCw,
-  },
+const questions: [string, string][] = [
+  ['How do you choose a tool?', 'We start with the software and licences you already have. We can compare ChatGPT, Claude, Microsoft Copilot or Google Gemini on the same sample task. We look at output quality, cost, permissions and the time it takes your team to check the result.'],
+  ['What information do you need?', 'A description of the task is enough for the first conversation. We can use fictional material during testing. Before using business data we agree on the authorised sources, who can access them, provider settings, retention and any restrictions your organisation needs to apply.'],
+  ['Do we need to connect our email or calendar?', 'No. You can practise with a short example. If a connection would help, we review the available permissions with your administrator and agree which actions need approval. Your usual systems remain the official record.'],
+  ['What happens if the result is wrong?', 'The reviewer holds the draft and checks it against the original. We record the error, change the instructions or process and run the example again. Where the risk or review effort is too high, we recommend keeping that step manual.'],
+  ['How do you price the work?', 'We agree on the scope, deliverables and fees before starting. We separate any software costs from our work so you can weigh up an individual session, a team workshop or a longer implementation.'],
 ];
 
-const platforms = [
-  'Claude',
-  'ChatGPT',
-  'Microsoft Copilot',
-  'Google Gemini',
-  'Manus',
-  'ElevenLabs',
-];
-
-const donts = [
-  'We will not deploy AI to replace the judgement of your specialists.',
-  'We will not run AI on work that matters without a human reviewing it.',
-  'We will not build systems you cannot own and operate yourselves.',
-  'We will not lock you into platforms you do not need.',
-];
-
-const faqs = [
-  {
-    q: 'What does it cost?',
-    a: 'We scope engagements to your needs, from workshops and readiness assessments to implementation and ongoing support. Costs are agreed before work begins.',
-  },
-  {
-    q: 'Is my data safe?',
-    a: 'We assess the intended data use, provider terms, access controls and confidentiality requirements before recommending tools. Where feasible and required, we configure workflows in your approved environment.',
-  },
-  {
-    q: 'Will this replace my staff?',
-    a: 'No. The whole approach is built to keep your people in charge. AI takes the repetitive load so your team can spend more time on the work that needs a person.',
-  },
-  {
-    q: 'How do you keep it accurate?',
-    a: 'Important outputs require human review and sign-off. We check claims against original sources, using additional models where helpful to identify discrepancies.',
-  },
-];
-
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
-
-export default function ApproachPage() {
+export default function Approach() {
   return (
-    <main>
-      <JsonLd data={faqJsonLd} />
-      {/* Hero */}
-      <section className="relative pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 bg-si-gradient" aria-hidden="true" />
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            background:
-              'radial-gradient(ellipse at 50% 20%, rgba(0,201,167,0.15) 0%, transparent 60%)',
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-si-teal/10 border border-si-teal/20 text-si-teal text-xs font-medium mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-si-teal" />
-            Approach
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-si-white mb-6 leading-tight">
-            How we get AI working in your business, safely
-          </h1>
-          <p className="text-lg text-si-white-muted leading-relaxed">
-            A simple, repeatable method. The right tools for your setup and
-            budget. And a discipline that keeps your people, and your judgement,
-            in charge of everything that matters.
-          </p>
+    <div className={s.page}>
+      <JsonLd data={{
+        '@context': 'https://schema.org', '@type': 'FAQPage',
+        mainEntity: questions.map(([name, text]) => ({
+          '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+        })),
+      }}/>
+      <Intro scene="approach" tag="Our approach" title="Follow one task" accent="from start to finish."
+        action={{ href: '/readiness', label: 'Check your AI readiness' }}>
+        We sit with the person doing the work, follow it through to approval and test one change. Then we check whether it saved time once review and corrections are included.
+      </Intro>
+
+      <section className={s.split}>
+        <div>
+          <span className={s.tag}>A worked example</span>
+          <h2>From site notes to a customer quote</h2>
+          <p>A trades business wants to send quotes sooner. The estimator spends most of the morning chasing missing details. Here is how we would test a better process.</p>
+          <Go href="/examples?task=quote" label="Try the quote example"/>
+        </div>
+        <Steps items={[
+          ['01', 'Find the delay', 'Trace an enquiry from first call to issued quote. Record preparation time, review time and how often the estimator needs to call back.'],
+          ['02', 'Agree on the boundaries', 'Choose an approved example. AI can organise the scope and flag missing dimensions. The estimator sets prices and approves the terms.'],
+          ['03', 'Test a difficult case', 'Use a sample with conflicting measurements. Check that the draft shows the conflict and asks for clarification before anyone prices the job.'],
+          ['04', 'Hand it to the team', 'Give the office team a template and the estimator a checklist. Have each person run the process without our help.'],
+          ['05', 'Compare the results', 'Review turnaround, corrections and repeat calls against the original process. Expand the trial only if the change is worth keeping.'],
+        ]}/>
+      </section>
+
+      <section className={s.split}>
+        <div>
+          <span className={s.tag}>Practical questions</span>
+          <h2>Before we begin</h2>
+        </div>
+        <div>
+          {questions.map(([title, answer], i) => (
+            <More key={title} title={title} open={!i}><p>{answer}</p></More>
+          ))}
         </div>
       </section>
 
-      {/* The method */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <Reveal>
-            <h2 className="text-3xl sm:text-4xl font-bold text-si-white mb-12">The method</h2>
-          </Reveal>
-          <div className="space-y-8">
-            {steps.map((s, i) => (
-              <Reveal key={s.number} delay={i * 70}>
-                <div className="flex gap-5 sm:gap-6">
-                  <div className="flex flex-col items-center shrink-0">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-si-teal/10 border border-si-teal/20 text-si-teal">
-                      <s.Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                    </div>
-                    <span className="text-si-teal text-xs font-semibold tracking-widest mt-2">
-                      {s.number}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-si-white font-semibold text-lg mb-1">{s.title}</h3>
-                    <p className="text-si-white-muted text-sm sm:text-base leading-relaxed">
-                      {s.body}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Build review approve */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-3xl mx-auto">
-          <Reveal>
-            <div className="p-8 sm:p-10 rounded-2xl border border-si-teal/30 bg-si-teal/5">
-              <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">
-                Human review and approval remain central
-              </h2>
-              <p className="text-si-white-muted leading-relaxed">
-                This is the discipline at the centre of everything we do. AI
-                produces the work to the standard you would expect of the final
-                product. The person accountable reviews it, corrects it, and signs
-                it off, or rejects it. Only approved work goes downstream. Your
-                specialists keep their time for judgement and advice instead of
-                spending it on the volume of production. Human oversight helps manage risk, but does not eliminate it. We tailor controls to the work and its consequences.
-              </p>
-            </div>
-          </Reveal>
-          <div className="mt-8">
-            <Reveal>
-              <FlowDiagram variant="full" />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Bespoke vs generic */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-3xl mx-auto text-center">
-          <Reveal>
-            <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">
-              Bespoke, not bolted on
-            </h2>
-            <p className="text-si-white-muted leading-relaxed">
-              Generic AI tools out of the box produce generic output. The same
-              model, configured to your business, your terminology, your standards
-              and your workflows, produces something else entirely. That
-              configuration is the work, and it is the difference between staff
-              dabbling with AI and a business genuinely running on it.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Tools as judgement */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-4xl mx-auto">
-          <Reveal>
-            <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">
-              The right tool for you, not the one we happen to sell
-            </h2>
-            <p className="text-si-white-muted leading-relaxed max-w-2xl mb-8">
-              We are platform-aware, not platform-loyal. We choose the model that
-              fits your constraints, your budget, and where your data is allowed to
-              live. If your business runs on Microsoft 365, that often means
-              Copilot. If you are on Google Workspace, Gemini. For heavy document
-              and reasoning work, Claude. Often it is a mix, with cheaper models for
-              the routine work and the stronger ones kept for where they earn their
-              cost.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {platforms.map((name) => (
-                <span
-                  key={name}
-                  className="px-4 py-2 rounded-full border border-white/10 bg-white/5 text-si-white-muted text-sm"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-            <p className="text-si-white-muted text-xs mt-4">Among the platforms we work across.</p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Governance and data */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-3xl mx-auto">
-          <Reveal>
-            <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">
-              Governance and your data
-            </h2>
-            <p className="text-si-white-muted leading-relaxed">
-              We work inside your data environment where that is required, and we
-              configure tools to respect privacy, confidentiality, and where your
-              data can live. You own the systems we build, and you are never locked
-              into platforms you do not need. We consider applicable privacy, confidentiality and information-handling requirements when selecting and configuring tools. Human oversight, transparency and accountability inform our approach; specific compliance requirements must be assessed for each organisation.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* What we will not do */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-3xl mx-auto">
-          <Reveal>
-            <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-8">
-              What we will not do
-            </h2>
-            <ul className="space-y-4">
-              {donts.map((d) => (
-                <li key={d} className="flex gap-3 text-si-white-muted leading-relaxed">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-si-teal mt-2 shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>{d}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-3xl mx-auto">
-          <Reveal>
-            <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-10">Common questions</h2>
-          </Reveal>
-          <div className="space-y-8">
-            {faqs.map((f, i) => (
-              <Reveal key={f.q} delay={i * 70}>
-                <div>
-                  <h3 className="text-si-white font-semibold mb-2">{f.q}</h3>
-                  <p className="text-si-white-muted text-sm sm:text-base leading-relaxed">{f.a}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-2xl mx-auto text-center">
-          <Reveal>
-            <h2 className="text-3xl font-bold text-si-white mb-5">See where AI fits your business</h2>
-            <p className="text-si-white-muted leading-relaxed mb-10">
-              Start with a workshop, a readiness assessment or a discussion about a specific workflow.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
-            >
-              Discuss your requirements
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-    </main>
+      <Close title="Where does your work slow down?" href="/contact?topic=workflows" label="Discuss a workflow">
+        A task name, the system you use and a description of the delay are enough to start.
+      </Close>
+    </div>
   );
 }

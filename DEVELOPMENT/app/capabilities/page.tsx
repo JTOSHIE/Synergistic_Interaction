@@ -1,145 +1,78 @@
-// Target path in repo: app/capabilities/page.tsx
-// Synergistic Interaction, Capabilities (AI-led repositioning)
-// Server component. Uses the existing design tokens: si-bg, si-teal, si-teal-light, si-white, si-white-muted, si-gradient.
-// Interactivity is isolated in the small client components under components/motion.
+import { Close, Go, Intro, More, Sampler } from '@/components/Practice';
+import { pageMeta } from '@/lib/site';
+import s from '@/styles/practices.module.css';
 
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Brain, FileText, FolderSearch, ShieldCheck, Workflow } from 'lucide-react';
-import Reveal from '@/components/motion/Reveal';
+export const metadata = pageMeta(
+  '/capabilities', 'AI consulting, training and workflow design',
+  'Explore AI readiness assessments, coaching, document review, knowledge systems and practical workflow improvements for small and medium businesses.',
+);
 
-export const metadata: Metadata = {
-  title: 'Capabilities',
-  description:
-    'Bespoke AI built around the work you actually do. Knowledge systems, document production, large-scale review and investigation, research and verification, and governed automation, with a human always in the loop.',
-  alternates: { canonical: '/capabilities' },
-};
-
-const capabilities = [
-  { title: 'AI readiness and strategy', body: 'We assess your existing tools, business processes and priorities, identify practical opportunities and agree a roadmap suited to your budget and risk profile.', where: 'Leadership teams, businesses starting their AI journey and organisations reviewing existing investments.', Icon: ShieldCheck },
-  { title: 'Staff training and AI adoption', body: 'Hands-on workshops, individual coaching and role-specific exercises help your people develop confidence, verify outputs and build repeatable working practices.', where: 'Teams across business operations, administration, management and professional services.', Icon: Brain },
-  {
-    title: 'AI workspaces and knowledge systems',
-    body: 'The difference between using AI and using it well is configuration. We build instruction sets that capture your domain language, your people and accounts, your fixed figures, your house style and your rules. Reusable instructions help your team work consistently, with outputs reviewed against agreed standards.',
-    where:
-      'Any business where consistency of language, figures and standards is the value. Long-running projects, multi-person teams, and regulated work.',
-    Icon: Brain,
-  },
-  {
-    title: 'Document creation and business communication',
-    body: 'Reports, proposals, board papers, templates and customer-facing documents produced to your standard, with the quality checks built in. Custom dictionaries, brand terminology and formatting applied automatically. One source of content, output as Word, PDF, spreadsheet or plain text, and ready for audio review or translation where you need it.',
-    where:
-      'Professional services, board and regulatory documents, technical documentation, branded reports and contract templates.',
-    Icon: FileText,
-  },
-  {
-    title: 'Information review and knowledge management',
-    body: 'Large volumes of email, documents and records read, indexed and made searchable. Every item catalogued with its date, type, the people involved, a key extract and its source, with related items cross-referenced. An unmanageable pile becomes a working record you can actually use.',
-    where:
-      'Due diligence, audits and reviews, investigations, archive and knowledge migration, and account and contract verification.',
-    Icon: FolderSearch,
-  },
-  {
-    title: 'Research, analysis and decision support',
-    body: 'Deep research and analysis across many sources, synthesised into clear, citation-backed deliverables. Claims and figures are checked against original sources. Additional models can help identify discrepancies, but agreement between models is not proof of accuracy.',
-    where:
-      'Market and competitor research, regulatory mapping, opportunity assessment, technical due diligence and scenario planning.',
-    Icon: ShieldCheck,
-  },
-  {
-    title: 'Workflow improvement and automation',
-    body: 'Where it makes sense, we automate the repetitive work and connect AI into your existing systems. The difference is governance. Nothing important runs unsupervised. High-impact actions are designed with appropriate human approval checkpoints. You get the speed of automation without handing over the steering wheel.',
-    where:
-      'High-volume processing, repetitive admin, and multi-step workflows that span several systems.',
-    Icon: Workflow,
-  },
-];
-
-export default function CapabilitiesPage() {
+export default function Capabilities() {
   return (
-    <main>
-      {/* Hero */}
-      <section className="relative pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 bg-si-gradient" aria-hidden="true" />
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            background:
-              'radial-gradient(ellipse at 50% 20%, rgba(0,201,167,0.15) 0%, transparent 60%)',
-          }}
-          aria-hidden="true"
-        />
-        <div className="relative max-w-3xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-si-teal/10 border border-si-teal/20 text-si-teal text-xs font-medium mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-si-teal" />
-            Capabilities
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-bold text-si-white mb-6 leading-tight">
-            Practical AI capabilities for your business
-          </h1>
-          <p className="text-lg text-si-white-muted leading-relaxed">
-            From workforce training to tailored workflows, we help your people adopt AI confidently and responsibly.
-          </p>
+    <div className={s.page}>
+      <Intro scene="capabilities" tag="Business services" title="Where could AI" accent="help your team?"
+        action={{ href: '/readiness', label: 'Check your AI readiness' }}>
+        A shared inbox, a weekly report or a slow quoting process can be a good place to begin. We help you choose the work, set up your tools and teach staff how to check the result.
+      </Intro>
+
+      <Sampler title="Choose a starting point" options={[
+        {
+          name: 'Planning',
+          title: 'Decide where to invest first',
+          body: 'We review the software you pay for, speak to the people doing the work and rank a shortlist of tasks by effort, benefit and risk.',
+          check: 'Can you name a person to run the trial, an approved source to use and a way to measure the result?',
+          action: { href: '/contact?topic=readiness', label: 'Discuss an assessment' },
+        },
+        {
+          name: 'Training',
+          title: 'Give staff a repeatable method',
+          body: 'Individual coaching and small workshops turn an everyday task into a practical exercise. Staff prepare a draft, find a mistake and correct it against a source.',
+          check: 'Can a colleague repeat the exercise on a new example and explain when to stop for help?',
+          action: { href: '/training', label: 'Explore training options' },
+        },
+        {
+          name: 'Setup',
+          title: 'Build a workflow the team can own',
+          body: 'We configure instructions, source materials and templates in an approved workspace, then work through handovers and exceptions with your team.',
+          check: 'Who updates the source documents, resolves exceptions and approves a finished piece of work?',
+          action: { href: '/approach', label: 'See our implementation process' },
+        },
+      ]}/>
+
+      <section className={s.split}>
+        <div>
+          <span className={s.tag}>What we can build</span>
+          <h2>Useful work to take away</h2>
+          <p>Each project has an agreed output. Explore the examples to see how a specific business problem shapes what we deliver.</p>
+          <Go href="/industries" label="Find your industry"/>
+        </div>
+        <div>
+          <More title="Shared AI workspaces" summary="Keep the team working from the same sources." open>
+            <p>A sales team answers product questions from different catalogues. We set up a reference folder, identify the current product list and add instructions for handling missing specifications. A named owner maintains the source files.</p>
+            <Go href="/training" label="Learn to manage a workspace"/>
+          </More>
+          <More title="Reports and correspondence" summary="Give recurring documents a consistent structure.">
+            <p>A manager needs a weekly update across several projects. We build a template with sections for decisions, owners, deadlines and unresolved issues. Each item links back to the meeting notes for checking.</p>
+            <Go href="/examples?task=meeting" label="Explore meeting notes"/>
+          </More>
+          <More title="Document review and research" summary="Trace findings to the original record.">
+            <p>A buyer needs to compare supplier proposals. We design a comparison table that records the quoted wording, source, date and outstanding questions. A reviewer verifies each term before negotiations.</p>
+            <Go href="/examples?task=review" label="Explore document review"/>
+          </More>
+          <More title="Workflow design and automation" summary="Pass work between systems with a review step.">
+            <p>An office team receives bookings through a shared mailbox. We map how requests could become draft entries, flag incomplete information and route exceptions to a staff member. We check available permissions before connecting systems.</p>
+            <Go href="/examples?task=inbox" label="Explore the inbox example"/>
+          </More>
+          <More title="Retail category management" summary="Plan product ranges, shelf space and pricing.">
+            <p>We support retailers and suppliers with range decisions, store trials and negotiation preparation. The work can start with a single category or a supplier review.</p>
+            <Go href="/category-management" label="Explore category management"/>
+          </More>
         </div>
       </section>
 
-      {/* Capability sections */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto space-y-5">
-          {capabilities.map((c, i) => (
-            <Reveal key={c.title} delay={i * 70}>
-              <div className="p-7 sm:p-8 rounded-2xl border border-white/10 bg-white/5 transition duration-300 hover:border-si-teal/40 hover:shadow-[0_14px_40px_-18px_rgba(0,201,167,0.45)] motion-safe:hover:-translate-y-1">
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-si-teal/10 border border-si-teal/20 text-si-teal">
-                  <c.Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                </div>
-                <h2 className="text-xl sm:text-2xl font-bold text-si-white mb-3">{c.title}</h2>
-                <p className="text-si-white-muted leading-relaxed mb-5">{c.body}</p>
-                <div className="pt-4 border-t border-white/10">
-                  <span className="text-si-teal text-xs font-semibold tracking-widest uppercase">
-                    Where it helps
-                  </span>
-                  <p className="text-si-white-muted text-sm leading-relaxed mt-2">{c.where}</p>
-                  {c.title === 'Staff training and AI adoption' && <Link href="/training" className="inline-block mt-4 text-si-teal font-medium">Explore workforce training &rarr;</Link>}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Bespoke vs generic */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-3xl mx-auto text-center">
-          <Reveal>
-            <h2 className="text-2xl sm:text-3xl font-bold text-si-white mb-5">
-              The same model. A completely different result.
-            </h2>
-            <p className="text-si-white-muted leading-relaxed">
-              Useful AI adoption combines suitable tools, business context, practical training and review. We test workflows against agreed requirements before recommending wider use.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-2xl mx-auto text-center">
-          <Reveal>
-            <h2 className="text-3xl font-bold text-si-white mb-5">
-              Not sure which of these your business needs?
-            </h2>
-            <p className="text-si-white-muted leading-relaxed mb-10">
-              Start with a workshop, an assessment or a specific business challenge. We tailor the engagement to your needs.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center px-7 py-4 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal focus-visible:ring-offset-2 focus-visible:ring-offset-si-bg"
-            >
-              Discuss your requirements
-            </Link>
-          </Reveal>
-        </div>
-      </section>
-    </main>
+      <Close title="Have a particular job in mind?" href="/contact?topic=general" label="Talk to Josh">
+        Tell us what the finished work needs to look like and where your team gets stuck.
+      </Close>
+    </div>
   );
 }

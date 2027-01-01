@@ -1,17 +1,13 @@
-// Shared hook: detect the user's reduced motion preference.
-// Used by the motion components so each one can fall back to a calm static state.
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
-export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(false);
+const preference = '(prefers-reduced-motion: reduce)';
 
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(query.matches);
-    const onChange = (event: MediaQueryListEvent) => setReduced(event.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
+function subscribe(onChange: () => void) {
+  const media = window.matchMedia(preference);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+}
 
-  return reduced;
+export function useReducedMotion() {
+  return useSyncExternalStore(subscribe, () => window.matchMedia(preference).matches, () => true);
 }

@@ -1,56 +1,85 @@
-import Link from 'next/link';
-import type { Metadata } from 'next';
-import Reveal from '@/components/motion/Reveal';
+import { Close, Go, Intro, More, Sampler, Steps } from '@/components/Practice';
+import { pageMeta } from '@/lib/site';
+import s from '@/styles/practices.module.css';
 
-export const metadata: Metadata = { title: 'Workforce AI training and adoption', description: 'Practical AI workshops, individual coaching and structured workforce adoption for Australian businesses.', alternates: {canonical:'/training'} };
+export const metadata = pageMeta(
+  '/training',
+  'Practical AI training and one-to-one coaching',
+  'Explore one-hour AI coaching and short team workshops for Australian small and medium businesses. See sample exercises for owners, administration and sales.',
+);
 
-const modules = [
-  ['AI foundations','Understand capabilities, limitations, privacy and appropriate use.'],
-  ['Role-specific workshops','Practise everyday tasks using approved examples relevant to each team.'],
-  ['Workspaces and instructions','Configure reusable projects, templates and business-specific guidance.'],
-  ['Quality and verification','Check facts against original sources, review outputs and retain human approval.'],
-  ['Workflow development','Turn successful exercises into repeatable business processes.'],
-  ['Ongoing adoption','Support internal champions, gather feedback and measure improvements.'],
-];
-const formats = [
-  ['Individual coaching','Hands-on sessions for managers, professionals and business owners who want to develop practical skills.'],
-  ['Team workshops','Collaborative sessions built around approved examples, everyday tasks and your team’s existing tools.'],
-  ['Structured adoption programmes','A phased engagement combining training, workflow implementation, internal champions and follow-up support.'],
-];
-const examples = [
-  ['Administration and operations','Draft correspondence, prepare meeting summaries, develop procedures and organise information.'],
-  ['Sales and commercial teams','Prepare proposals, research opportunities and structure product or supplier information.'],
-  ['Management and professional teams','Develop reports, compare documents, research questions and establish reusable review processes.'],
-];
-const deliverables = ['Agreed learning objectives and practical exercises','Reusable instructions, templates or workflow guides as scoped','Clear guidance on approved tools, information handling and human review','An agreed next-step plan for adoption and improvement'];
-
-export default function TrainingPage() {
+export default function Training() {
   return (
-    <main>
-      <section className="relative pt-28 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 bg-si-gradient" aria-hidden="true" />
-        <div className="relative max-w-3xl mx-auto text-center">
-          <p className="text-si-teal text-xs font-semibold uppercase tracking-widest mb-6">Workforce enablement</p>
-          <h1 className="text-4xl sm:text-5xl font-bold text-si-white mb-6 leading-tight">Develop your people. Put AI to work.</h1>
-          <p className="text-lg text-si-white-muted leading-relaxed mb-8">Practical, hands-on AI training tailored to your organisation, from individual coaching to team workshops and structured adoption programmes.</p>
-          <Link href="/contact" className="inline-flex px-6 py-3.5 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light">Discuss workforce training</Link>
+    <div className={s.page}>
+      <Intro scene="training" tag="AI training" title="One hour on" accent="your own work."
+        action={{ href: '/contact?topic=coaching', label: 'Discuss a coaching session' }}>
+        Sit down with Josh to work through a task you do every week. Leave with an example you can repeat, a set of instructions and a simple way to check the result.
+      </Intro>
+
+      <Sampler title="Choose a role to see an exercise" options={[
+        {
+          name: 'Owner',
+          title: 'Turn a full diary into a morning brief',
+          body: 'Take a sample diary and three requests. Build a morning brief that separates fixed appointments from decisions and work you can delegate.',
+          check: 'Compare the plan with the original invitations. Keep tentative times separate and decide which commitments can move.',
+          action: { href: '/examples?task=schedule', label: 'Try the scheduling example' },
+        },
+        {
+          name: 'Admin',
+          title: 'Sort a shared inbox into actions',
+          body: 'Work through a sample email thread. Identify the latest request, assign a possible owner and draft a short reply in the team’s usual tone.',
+          check: 'Find the latest message from the customer. Look for changed instructions, missed attachments and any dates you cannot promise.',
+          action: { href: '/examples?task=inbox', label: 'Try the inbox example' },
+        },
+        {
+          name: 'Sales',
+          title: 'Turn an enquiry into a draft quote',
+          body: 'Use a sample brief and an approved price list to draft the scope, assumptions and questions for the customer.',
+          check: 'Verify quantities, unit prices and exclusions. Leave missing costs blank for the estimator to confirm before the quote goes out.',
+          action: { href: '/examples?task=quote', label: 'Try the quoting example' },
+        },
+      ]}/>
+
+      <section className={s.split}>
+        <div>
+          <span className={s.tag}>One-to-one coaching</span>
+          <h2>Inside the first hour</h2>
+          <p>Before we meet, tell us your role, the tools you use, one repetitive task and who checks it. We can practise with a fictional example. Leave customer and staff details out of your enquiry.</p>
+          <Go href="/approach" label="How we handle information"/>
+        </div>
+        <Steps items={[
+          ['10 min', 'Choose the task', 'Describe a good result, the source material and what needs your judgement.'],
+          ['15 min', 'Set up a workspace', 'Use your approved tool to organise an example, a reusable instruction and the format you want back.'],
+          ['20 min', 'Run it yourself', 'Try a second example with a missing detail. Adjust the instructions until the draft flags the gap.'],
+          ['15 min', 'Check and save', 'Verify the result against the source, save a short checklist and decide where you will try it next.'],
+        ]}/>
+      </section>
+
+      <section className={s.split}>
+        <div>
+          <span className={s.tag}>Team workshops</span>
+          <h2>Build the next session around your team</h2>
+          <p>Book a focused session of three or four hours. Leave time between visits for staff to use the material and bring back questions.</p>
+        </div>
+        <div>
+          <More title="Projects and shared instructions" open>
+            <p>Set up a sample project in an approved tool such as ChatGPT or Claude. Agree on source files, naming, access and writing style. Each participant tests the instructions on a different brief.</p>
+            <strong>Takeaway</strong> A project template and setup checklist.
+          </More>
+          <More title="Email, calendars and meetings">
+            <p>Compare manual examples with an approved connection where available. Check account permissions, draft a meeting brief and turn notes into an action register.</p>
+            <strong>Takeaway</strong> A repeatable weekly planning routine with review points before anything gets sent or booked.
+          </More>
+          <More title="Document review and handover">
+            <p>Compare two versions of a document. Trace changes to their source, record unresolved items and practise passing the result to a colleague for review.</p>
+            <strong>Takeaway</strong> A reusable comparison table and sign-off process.
+          </More>
         </div>
       </section>
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-5xl mx-auto">
-          <h2 className="text-3xl font-bold text-si-white mb-4">What your people learn</h2>
-          <p className="text-si-white-muted mb-8 max-w-3xl">We build capability through real tasks, not generic demonstrations. Each engagement is shaped around your staff, approved tools and business priorities.</p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">{modules.map(([title,body])=><Reveal key={title} className="h-full"><article className="h-full p-7 rounded-2xl border border-white/10 bg-white/5"><h3 className="text-xl font-bold text-si-white mb-3">{title}</h3><p className="text-si-white-muted leading-relaxed">{body}</p></article></Reveal>)}</div>
-        </div>
-      </section>
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
-        <div className="max-w-5xl mx-auto"><h2 className="text-3xl font-bold text-si-white mb-8">Choose the right engagement</h2>
-          <div className="grid sm:grid-cols-3 gap-5">{formats.map(([title,body])=><article key={title} className="p-6 rounded-2xl border border-si-teal/20 bg-si-teal/5"><h3 className="text-lg font-semibold text-si-white mb-3">{title}</h3><p className="text-si-white-muted leading-relaxed">{body}</p></article>)}</div>
-        </div>
-      </section>
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5"><div className="max-w-4xl mx-auto"><h2 className="text-3xl font-bold text-si-white mb-8">Examples across your business</h2><div className="space-y-5">{examples.map(([title,body])=><article key={title}><h3 className="text-lg text-si-white font-semibold mb-2">{title}</h3><p className="text-si-white-muted leading-relaxed">{body}</p></article>)}</div></div></section>
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5"><div className="max-w-4xl mx-auto"><h2 className="text-3xl font-bold text-si-white mb-4">What we agree to deliver</h2><p className="text-si-white-muted mb-6">The scope is agreed before work starts. Depending on the engagement, it can include:</p><ul className="space-y-3 list-disc pl-5 text-si-white-muted">{deliverables.map(d=><li key={d}>{d}</li>)}</ul><p className="text-si-white-muted mt-6">Your people retain judgement and accountability. Training uses approved examples and does not require confidential information to be shared with a public AI service.</p></div></section>
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5 text-center"><div className="max-w-2xl mx-auto"><h2 className="text-3xl font-bold text-si-white mb-4">Start with your people and your work</h2><p className="text-si-white-muted mb-8">Tell us what your team does today and what you would like to improve.</p><Link href="/contact" className="inline-flex px-6 py-3.5 bg-si-teal text-si-bg font-semibold rounded-xl hover:bg-si-teal-light">Discuss training options</Link><Link href="/approach" className="block mt-5 text-si-teal">Explore our implementation approach &rarr;</Link></div></section>
-    </main>
+
+      <Close title="Who should go first?" href="/contact?topic=workshops" label="Plan team training">
+        Tell us which roles share a task. We can combine private sessions with a workshop for the people who handle the handover.
+      </Close>
+    </div>
   );
 }

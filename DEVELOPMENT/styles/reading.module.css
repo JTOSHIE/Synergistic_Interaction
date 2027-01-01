@@ -1,0 +1,16 @@
+.read,.index{padding-block:clamp(54px,7vw,94px) clamp(76px,9vw,126px)}
+.read{width:min(90%,790px);margin-inline:auto}
+.kicker{font:550 12px/1.5 var(--mono);color:#075e59;text-transform:uppercase;letter-spacing:.04em}
+.read h1,.index h1{font-weight:620;font-size:clamp(40px,5vw,64px);letter-spacing:-.055em;line-height:1.09;margin:24px 0 52px;text-wrap:balance}
+.index h1{font-size:clamp(44px,6vw,82px)}
+.read em,.index em {color:#075e59;font:italic 400 1.08em/1.08 var(--editorial)}
+.read h2,.article h2{font-weight:610;font-size:clamp(24px,2.45vw,34px);line-height:1.2;letter-spacing:-.04em;margin:42px 0 14px}
+.read p,.article p {color:#324e56;font-size:clamp(17px,1.5vw,20px);line-height:1.72;letter-spacing:-.013em;margin:14px 0 20px}
+.read a {overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px;color:#075e59;font-weight:550}
+.read a:hover{text-decoration-thickness:2px}
+.end{margin-top:56px;border-top:1px solid #b9cfc4;padding-top:32px;display:flex;gap:14px 32px;flex-wrap:wrap}
+.article{display:grid;grid-template-columns:18% 1fr auto;gap:5%;padding:42px 0;border-top:1px solid #b9cfc4}
+.article:last-child{border-bottom:1px solid #b9cfc4}
+.article h2{margin:0 0 14px}.article p{max-width:700px;font-size:17px;margin:0}.article svg{color:#075e59}
+.article:hover{color:#075e59}
+@media(max-width:700px){.article{grid-template-columns:1fr 26px;gap:16px;padding:28px 0}.article span{grid-column:span 2}.read h1{margin-bottom:32px}}
