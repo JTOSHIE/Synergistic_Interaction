@@ -9,9 +9,11 @@ import s from '@/styles/home.module.css';
 
 export default function ExamplePreview() {
   const [index, setIndex] = useState(0);
+  const [checked, setChecked] = useState(false);
   const task = tasks[index] ?? tasks[0];
   function move(step: number) {
     const next = (index + step + tasks.length) % tasks.length;
+    setChecked(false);
     setIndex(next);
     track('home_example', { task: tasks[next]!.id });
   }
@@ -35,9 +37,18 @@ export default function ExamplePreview() {
         </div>)}
         </div>
         <div className={s.stem} aria-hidden="true"><span/></div>
-        <div className={s.summary} key={'out'+task.id}>
-          <div className={s.summaryHead}>What you can act on</div>
-          {task.facts.map(([field,value],i) => (
+        <div className={s.summary} data-inbox={task.id === 'inbox'} key={'out'+task.id}>
+          {task.id === 'inbox' ? <>
+            <div className={s.summaryHead}>
+              <span>{checked ? 'Monday is unconfirmed' : 'Unchecked AI draft'}</span>
+              <button type="button" className={s.flip} onClick={() => {
+                if (!checked) track('home_draft_checked');
+                setChecked(!checked);
+              }}>{checked ? 'See draft' : 'Check draft'} <ArrowRight size={14} aria-hidden="true"/></button>
+            </div>
+            {!checked && <p className={s.draft}>“Thanks for the approval. We’ll send the scope on Friday and start work on Monday.”</p>}
+          </> : <div className={s.summaryHead}>What you can act on</div>}
+          {(checked || task.id !== 'inbox') && task.facts.map(([field,value],i) => (
             <div key={field} className={s.fact}>
               {i ? <CircleHelp size={16} aria-hidden="true"/> : <CircleCheck size={16} aria-hidden="true"/>}
               <span>{field}</span><strong>{value}</strong>

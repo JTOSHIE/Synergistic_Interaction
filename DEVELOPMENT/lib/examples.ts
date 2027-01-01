@@ -2,17 +2,17 @@
 // demonstration and the detailed exercises. No model, account or upload is required.
 export const tasks = [
   {
-    id: 'inbox', name: 'Inbox', context: 'Supplier email', title: 'Revised delivery dates',
-    highlight: 'We can deliver 12 chairs on Thursday.',
-    note: 'I’ll confirm the other eight tomorrow.',
-    facts: [['Confirmed', '12 chairs on Thursday'], ['Follow up', 'Date for the other eight']],
-    label: 'Reply to a customer', industry: 'Customer service',
-    question: 'What can you promise the customer?',
-    draft: 'All 20 chairs will arrive on Thursday. We’ll send an update tomorrow.',
-    check: 'The supplier only committed to 12. Tomorrow is when the supplier expects to update you about the remaining eight.',
-    correction: 'We can deliver 12 chairs on Thursday. We’re waiting on a date for the remaining eight and will follow up with the supplier tomorrow.',
-    action: 'Check the order number and stock allocation before sending the reply.',
-    instruction: 'Turn the supplier message into a short customer reply. List confirmed quantities and dates first. Keep any promise to provide an update separate from a delivery commitment. Flag missing details for me to check. Do not send anything.',
+    id: 'inbox', name: 'Inbox', context: 'Client email', title: 'Can we start on Monday?',
+    highlight: 'We’ve approved the $18,500 budget.',
+    note: 'Send the final scope by Friday. Please wait for our purchase order before starting.',
+    facts: [['By Friday', 'Send the final scope'], ['Before work', 'Get the purchase order']],
+    label: 'Check a client commitment', industry: 'Sales and projects',
+    question: 'Would you book the team for Monday?',
+    draft: 'Thanks for approving the $18,500. We’ll send the scope on Friday and start work on Monday.',
+    check: 'The client approved the budget. Friday is the deadline for sending the scope. The draft commits your team to a start date without a purchase order or an agreed date.',
+    correction: 'Thanks for confirming the $18,500 budget. We’ll send the final scope by Friday. When do you expect to issue the purchase order? Once we have it, we’ll check availability and agree a start date with you.',
+    action: 'Confirm the team can deliver the scope by Friday. Give someone responsibility for following up the order. Keep the start date open in the job system until the order, scope and team availability have been checked.',
+    instruction: 'Read the client email and separate approvals, deadlines and conditions. Quote the words supporting each item. Draft a short reply that confirms what is agreed, asks for the missing approval and leaves any unconfirmed start date open. List what I should check internally. Do not send or schedule anything.',
   },
   {
     id: 'quote', name: 'Quoting', context: 'Site notes', title: 'Fitting out the front office',

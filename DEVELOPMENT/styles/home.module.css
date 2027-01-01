@@ -105,3 +105,18 @@
 .paperStack {display:grid}
 .paperStack .paper{grid-area:1/1}
 .paperStack .paper[aria-hidden=true]{visibility:hidden;animation:none}
+
+.summary[data-inbox=true] .summaryHead {display:flex;align-items:center;gap:6px;justify-content:space-between;padding-bottom:10px;margin-top:-10px;margin-bottom:12px}
+.flip {display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:38px;background:#c0f5db;color:#093931;font:650 13px/1 var(--font-inter);text-transform:none;letter-spacing:-.01em;padding:0 14px;border-radius:40px}
+.flip:hover {background:white}
+.draft {font-size:clamp(15px,1.12vw,16px);letter-spacing:-.012em;line-height:1.46;color:#fff}
+.summary {min-height:174px}
+.summary[data-inbox=true] .fact:last-child {margin-top:10px}
+@media(max-width:1120px) and (min-width:961px){.summary {min-height:181px}}
+@media(max-width:690px){
+  .summary{min-height:172px}
+  .summary[data-inbox=true] .summaryHead{margin-top:-4px}
+  .draft{font-size:15px}
+  .flip{font-size:12px;min-height:38px;padding:0 11px}
+}
+@media(max-width:380px){.summary{min-height:183px}.flip{padding:0 9px}.summaryHead{font-size:9px}.draft{font-size:14px}}

@@ -47,7 +47,7 @@ export function Exercise({ task }: { task: Task }) {
 
 // Answers stay on the device. There is no form submission or score tracking.
 const decisions = {
-  inbox: [['Confirm all 20 chairs', 'Confirm 12 and check the rest'], 1],
+  inbox: [['Lock in a Monday start', 'Send the scope and wait for the order'], 1],
   quote: [['Quote desks and installation', 'Include cabling now'], 0],
   meeting: [['Allocate both tasks to Alex', 'Ask who will review the budget'], 1],
   pricing: [['Set the new cost to $9.60', 'Wait for the new carton price'], 1],

@@ -4,7 +4,7 @@
 // gracefully and steers the visitor to email directly, so the site never
 // breaks. The in-memory rate limit resets on cold starts, which is acceptable
 // for a light front-of-site form.
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
 export const runtime = 'nodejs';
@@ -74,7 +74,7 @@ export async function POST(request: NextRequest) {
   if (!email || !isValidEmail(email)) return NextResponse.json({ ok: false, message: 'Please add a valid email address.' }, { status: 400 });
   if (!message) return NextResponse.json({ ok: false, message: 'Please add a short message.' }, { status: 400 });
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) {
     return NextResponse.json(
       { ok: false, message: 'The form is briefly unavailable. Please email jt@synergisticinteraction.com.au directly.' },
@@ -82,13 +82,16 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const destination = process.env.CONTACT_DESTINATION_EMAIL ?? 'jt@synergisticinteraction.com.au';
-  const fromAddress = process.env.CONTACT_FROM_EMAIL ?? 'Synergistic Interaction <enquiries@synergisticinteraction.com.au>';
+  const destination = process.env.CONTACT_DESTINATION_EMAIL?.trim() || 'jt@synergisticinteraction.com.au';
+  const fromAddress = process.env.CONTACT_FROM_EMAIL?.trim() || 'Synergistic Interaction <enquiries@synergisticinteraction.com.au>';
 
+  // Match a visitor's confirmation to the email without logging personal details.
+  const reference = 'SI-' + crypto.randomUUID().slice(0, 8).toUpperCase();
   const submitted = new Date().toLocaleString('en-AU', { timeZone: 'Australia/Melbourne' });
   const emailText = [
     'NEW WEBSITE ENQUIRY',
     '===================',
+    `Reference:    ${reference}`,
     `Submitted:    ${submitted} (Melbourne time)`,
     '',
     `Name:         ${name}`,
@@ -102,21 +105,47 @@ export async function POST(request: NextRequest) {
 
   try {
     const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: fromAddress,
       to: destination,
       replyTo: email,
-      subject: `Website enquiry from ${name}`,
+      subject: `Website enquiry from ${name.replace(/[\r\n]+/g, ' ')} [${reference}]`,
       text: emailText,
     });
-    if (error) {
+    if (error || !data?.id) {
+      console.error('Contact delivery', reference, error?.name ?? 'missing_id');
       return NextResponse.json(
         { ok: false, message: 'That did not send. Please email jt@synergisticinteraction.com.au directly.' },
         { status: 502 },
       );
     }
-    return NextResponse.json({ ok: true });
+    console.info('Contact delivery', reference, 'accepted');
+
+    // Owner test only. Check this exact transaction in the background. The
+    // normal contact path needs no provider read permission or follow-up calls.
+    // Never log the payload, the returned message, an address or a provider ID.
+    if (/^SI website test\b/i.test(name) && email.toLowerCase() === destination.toLowerCase()) {
+      after(async () => {
+        try {
+          for (const delay of [3500, 8500]) {
+            await new Promise(resolve => setTimeout(resolve, delay));
+            const status = await resend.emails.get(data.id);
+            if (status.error || !status.data) {
+              console.info('Contact delivery', reference, 'status unavailable', status.error?.name);
+              return;
+            }
+            const event = status.data.last_event;
+            console.info('Contact delivery', reference, event);
+            if (event !== 'queued' && event !== 'sent') return;
+          }
+        } catch {
+          console.warn('Contact delivery', reference, 'status unavailable');
+        }
+      });
+    }
+    return NextResponse.json({ ok: true, reference });
   } catch {
+    console.error('Contact delivery', reference, 'provider unavailable');
     return NextResponse.json(
       { ok: false, message: 'That did not send. Please email jt@synergisticinteraction.com.au directly.' },
       { status: 502 },

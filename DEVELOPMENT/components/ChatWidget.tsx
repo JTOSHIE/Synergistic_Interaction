@@ -112,7 +112,7 @@ export default function ChatWidget() {
 
       const contentType = res.headers.get('Content-Type') ?? '';
 
-      if (contentType.includes('application/json') || !res.body) {
+      if (contentType.includes('application/json')) {
         const data = (await res.json()) as { message?: string };
         setWaiting(false);
         setMessages((prev) => [
@@ -120,37 +120,39 @@ export default function ChatWidget() {
           {
             role: 'assistant',
             content:
-              data.message ??
+              data.message?.trim() ||
               'Sorry, something went wrong. Please try again, or contact us via the contact page.',
           },
         ]);
         return;
       }
 
-      // Stream the reply in as it arrives.
-      setMessages((prev) => [...prev, { role: 'assistant', content: '' }]);
+      // Avoid echoing gateway error pages. A successful stream may still be empty.
+      if (!res.ok || !res.body || !contentType.includes('text/plain')) {
+        throw new Error('Unexpected assistant response');
+      }
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
-      let first = true;
-
+      let started = false;
       for (;;) {
         const { done, value } = await reader.read();
-        if (done) break;
-        const chunk = decoder.decode(value, { stream: true });
-        if (!chunk) continue;
-        if (first) {
-          setWaiting(false);
-          first = false;
-        }
-        setMessages((prev) => {
-          const next = [...prev];
-          const last = next[next.length - 1];
-          if (last && last.role === 'assistant') {
-            next[next.length - 1] = { ...last, content: last.content + chunk };
+        const chunk = decoder.decode(value, { stream: !done });
+        if (chunk && (started || chunk.trim())) {
+          if (!started) {
+            setWaiting(false);
+            started = true;
           }
-          return next;
-        });
+          setMessages(prev => {
+            const last = prev[prev.length - 1];
+            if (last?.role === 'assistant') {
+              return [...prev.slice(0, -1), { ...last, content: last.content + chunk }];
+            }
+            return [...prev, { role: 'assistant', content: chunk }];
+          });
+        }
+        if (done) break;
       }
+      if (!started) throw new Error('Empty assistant response');
     } catch {
       setMessages((prev) => [
         ...prev,

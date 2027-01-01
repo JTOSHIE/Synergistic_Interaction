@@ -49,6 +49,7 @@ function TopicFromURL() {
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
+  const [reference, setReference] = useState('');
   const [feedback, setFeedback] = useState('');
   const [length, setLength] = useState(0);
   const started = useRef(false);
@@ -101,12 +102,13 @@ export default function ContactForm() {
           website: data.get('website'),
         }),
       });
-      const result = (await response.json()) as { ok?: boolean; message?: string };
+      const result = (await response.json()) as { ok?: boolean; message?: string; reference?: string };
       if (!response.ok || !result.ok) {
         setStatus('error');
         setFeedback(result.message || fallback);
         return;
       }
+      setReference(result.reference ?? '');
     } catch {
       setStatus('error');
       setFeedback(fallback);
@@ -121,7 +123,8 @@ export default function ContactForm() {
       <div className={styles.success} role="status">
         <Check aria-hidden="true" size={32} />
         <h2 id="cf-success" ref={confirmation} tabIndex={-1}>Thanks for getting in touch.</h2>
-        <p>We’ve received your enquiry. We’ll reply within one business day.</p>
+        <p>Your enquiry has been submitted. We’ll reply within one business day.</p>
+        {reference && <p>Your reference is <strong>{reference}</strong>.</p>}
         <Link href="/">Back to home <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
     );
