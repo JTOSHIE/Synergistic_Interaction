@@ -107,7 +107,12 @@ export default function ChatWidget() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: nextMessages.slice(-10) }),
+        // Share just the identifier of the public example on screen. Never
+        // include the URL, selected answer, readiness score or other form fields.
+        body: JSON.stringify({
+          messages: nextMessages.slice(-10),
+          example: document.querySelector<HTMLElement>('[data-si-example]')?.dataset.siExample,
+        }),
       });
 
       const contentType = res.headers.get('Content-Type') ?? '';
@@ -246,7 +251,7 @@ export default function ChatWidget() {
                       : 'bg-white/5 border border-white/10 text-si-white'
                   }`}
                 >
-                  {m.content}
+                  {m.role === 'assistant' ? m.content.replace(/\*\*([^*\n]+)\*\*/g, '$1') : m.content}
                 </div>
               </div>
             ))}

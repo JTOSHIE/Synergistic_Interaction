@@ -18,7 +18,7 @@ export default function ExamplePreview() {
     track('home_example', { task: tasks[next]!.id });
   }
   return (
-    <section className={s.preview} aria-label="Fictional business examples">
+    <section data-si-example={task.id} className={s.preview} aria-label="Fictional business examples">
       <svg className={s.lines} viewBox="0 0 560 550" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor">
         {Array.from({length:31},(_,i) => (
           <path key={i} d={`M${-120 + 5*i} -10 C 18 ${226-i*6} 145 ${-100+i*14} 290 ${120+i*5} S 510 ${335-i*4} 594 ${110+i*5}`}/>

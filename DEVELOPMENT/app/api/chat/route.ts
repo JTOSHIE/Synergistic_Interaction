@@ -3,7 +3,7 @@
 // exposed to the browser.
 
 import Anthropic from '@anthropic-ai/sdk';
-import { ASSISTANT_SYSTEM_PROMPT } from '@/lib/assistant-prompt';
+import { assistantPrompt } from '@/lib/assistant-prompt';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -67,9 +67,11 @@ export async function POST(request: Request) {
   }
 
   let messages: ClientMessage[] = [];
+  let example: unknown;
   try {
-    const body = (await request.json()) as { messages?: unknown } | null;
+    const body = (await request.json()) as { messages?: unknown; example?: unknown } | null;
     if (!body || typeof body !== 'object' || Array.isArray(body)) throw new Error('Invalid body');
+    example = body.example;
     if (Array.isArray(body.messages)) {
       messages = body.messages
         .filter(
@@ -94,7 +96,7 @@ export async function POST(request: Request) {
     const stream = anthropic.messages.stream({
       model: MODEL,
       max_tokens: MAX_TOKENS,
-      system: ASSISTANT_SYSTEM_PROMPT,
+      system: assistantPrompt(example, messages[messages.length - 1]!.content),
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
     });
 

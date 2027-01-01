@@ -26,7 +26,7 @@ export function Exercise({ task }: { task: Task }) {
           </Link>
         ))}
       </nav>
-      <section key={task.id} aria-label={task.label} className={s.exercise}>
+      <section key={task.id} data-si-example={task.id} aria-label={task.label} className={s.exercise}>
         <h2 aria-live="polite">{task.question}</h2>
         <div className={s.pieces}>
           <div><p className={s.kicker}>Original / {task.context}</p>
