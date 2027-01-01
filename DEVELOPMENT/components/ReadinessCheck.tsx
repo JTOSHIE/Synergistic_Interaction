@@ -146,9 +146,10 @@ function Result({ answers, onReset }: { answers: (number | null)[]; onReset: () 
       <ol className={styles.steps}>
         {steps.map((step) => <li key={step}>{step}</li>)}
       </ol>
-      <button type="button" onClick={copyPlan} className={styles.secondary}>
+      <button type="button" onClick={copyPlan} className={styles.secondary}
+        aria-label={copied === 'done' ? 'Plan copied' : 'Copy my plan'}>
         {copied === 'done' ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
-        <span role="status">{copied === 'done' ? 'Plan copied' : 'Copy my plan'}</span>
+        <span aria-live="polite">{copied === 'done' ? 'Plan copied' : 'Copy my plan'}</span>
       </button>
       {copied === 'error' && <p role="alert" className={styles.note}>Please select the steps above and copy them manually.</p>}
       <p className={styles.note}>
