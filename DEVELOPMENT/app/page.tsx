@@ -5,7 +5,7 @@ import { pageMeta } from '@/lib/site';
 import { tasks } from '@/lib/examples';
 import s from '@/styles/home.module.css';
 
-export const metadata = pageMeta('/', 'Practical AI training for Australian businesses',
+export const metadata = pageMeta('/', 'AI training for Australian businesses',
   'Work directly with Josh Thompson on AI training, everyday business processes and category management. Try six worked examples for small and medium businesses.');
 
 const icons = { inbox: Mail, quote: ClipboardList, meeting: MessagesSquare, pricing: Tags, schedule: CalendarCheck, review: Files };

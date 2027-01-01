@@ -17,7 +17,7 @@ const GREETING =
   'Which task takes up too much of your week? I can suggest a worked example or explain how Josh helps a team get started.';
 
 const STARTERS = [
-  'What do you actually do?',
+  'Help me pick a first task',
   'How does one-on-one coaching work?',
   'Can you help a business like mine?',
 ];
@@ -276,13 +276,17 @@ export default function ChatWidget() {
           </div>
 
           {/* Discuss your requirements */}
-          <div className="px-4 pb-2">
+          <div className="px-4 pb-2 flex gap-5 flex-wrap">
+            <Link href="/examples" onClick={() => setOpen(false)}
+              className="inline-flex items-center gap-1.5 text-si-teal hover:text-si-teal-light text-sm font-medium rounded">
+              Try an example <ArrowRight className="h-4 w-4" aria-hidden="true"/>
+            </Link>
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
               className="inline-flex items-center gap-1.5 text-si-teal hover:text-si-teal-light text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-si-teal rounded"
             >
-              Discuss your requirements
+              Talk to Josh
               <ArrowRight className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
             </Link>
           </div>

@@ -42,7 +42,7 @@ export function pageMeta(path: string, title: string, description: string): Meta
   const url = new URL(path, BASE_URL).href;
   const full = title + ' | Synergistic Interaction';
   return {
-    title, description,
+    title: path === '/' ? { absolute: full } : title, description,
     alternates: { canonical: url, languages: { 'en-AU': url, 'x-default': url } },
     openGraph: {
       title: full, description, url, locale: 'en_AU', siteName: 'Synergistic Interaction',
